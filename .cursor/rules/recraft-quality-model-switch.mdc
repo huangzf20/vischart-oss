@@ -1,0 +1,24 @@
+# Recraft Quality → Model Switch
+
+## 已犯错误（2026-08-06）
+
+把 Recraft 的 UI Quality（1K/2K/4K）当成和 Gemini / gpt-image-2 一样的分辨率参数，只改 `size`。Recraft **没有**连续分辨率档：standard（~1MP）和 Pro（~4MP）是 **两个 Gateway 模型**，各有固定离散尺寸表。给 Pro 传 1024 级 size 会 Gateway 400。
+
+## 正确用法
+
+UI 模型列表用 `recraft/recraft-v4.1-pro`。生成时经 `resolveAiImageModelForQuality`：
+
+| Quality | Gateway model | 尺寸表 |
+|---------|---------------|--------|
+| 1K | `recraft/recraft-v4.1` | ~1024 base |
+| 2K / 省略 | `recraft/recraft-v4.1-pro` | ~2048 base |
+| 4K | UI 不展示；若仍传入则 clamp 到 Pro | 同 2K |
+
+接入点：`qualitiesForModel` / `resolveAiImageModelForQuality`、`generate.post`、`generateImageAsset`。
+
+## 必须遵守
+
+1. **禁止**假设 Recraft 的 Quality 只改 `size`、模型 id 不变。
+2. **禁止**给 Pro 模型传 standard 尺寸表（或反过来）。
+3. **禁止**在 Recraft 的 Quality 下拉里展示 4K（用 `qualitiesForModel`）。
+4. SVG 仍走同一 raster id + `style: vector_illustration`（见 `recraft-svg-gateway`），不要 remap 到 `*-vector`。

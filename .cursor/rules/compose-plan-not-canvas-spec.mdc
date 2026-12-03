@@ -1,0 +1,27 @@
+---
+description: CreationPlan 失败改 plan schema/prompt，不要改 canvasDraftReference.ts
+alwaysApply: true
+---
+
+# CreationPlan 失败别改画布 spec
+
+## 已犯错误（2026-08-26）
+
+Compose 挂在 `createCreationPlan`：模型把 2D 单系列写成 `series: [42,31,…]`，schema 要 `[[42,31,…]]`。日志里是 `CreationPlanSchema` / `planGenerationStep`。有人准备去改 `canvasDraftReference.ts`——那是**视觉重建**的字段说明书，plan 阶段根本读不到。
+
+## 必须遵守
+
+1. `planGenerationStep` / `CreationPlanSchema` / `No object generated` 对 `pages[].data`：改 `creationPlanSchema.ts` + `prompts.ts`。
+2. `canvasDraftReference.ts` 只在改画布元素 / draft schema / chart 字段时同步（见 `canvas-spec-doc-sync`）。
+3. 2D `series` 必须是 `number[][]`。模型常写成扁平 `number[]`，schema 要 preprocess 包一层，不要只靠提示词。
+4. 图表数字常被引号包住（`"84"` / `"1,200"` / `"38%"`）。`normalizeChartData` 在 `pageDataSchema` 的 preprocess 里统一收成 number；非数字文本（`"n/a"`）保持原样，让 Zod 报真实 issue。
+5. **scalar 的 `value` 不要跟着收数字**——`{ name:'Churn', value:'3%' }` 是展示文案，schema 本来就允许 string。只处理带 `xAxis` 的块。
+
+## Plan 阶段也要重试（2026-08-26）
+
+`reconstructCanvasDraft` 早就有「带 Zod issue 重试一次」，`createCreationPlan` 没有：一次 schema miss 就整单失败并扣分。已补齐，模式和 draft 侧一致：
+
+- `maxRetries: 0` + `AbortSignal.timeout`，绝不让 SDK 用已 abort 的 signal 重试。
+- `deadline = Date.now() + timeoutMs`，第二次只用剩余预算；不足 `MIN_RETRY_BUDGET_MS` 就直接抛。
+- 重试提示词喂 `describeObjectGenerationFailure(error)`（含具体 issue path），**不要**喂 `error.message`（只有泛化的 "response did not match schema"）。
+- 只对 `NoObjectGeneratedError` 重试，网络错误不重试。

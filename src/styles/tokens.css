@@ -1,0 +1,65 @@
+:root {
+  color: #1f2937;
+  background: #f6f9fd;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  /* Brand */
+  --blue: #3157f6;
+  --green: #34a853;
+  --yellow: #fbbc04;
+  --red: #ea4335;
+
+  /* Semantic colors */
+  --ink: #182231;
+  --muted: #667085;
+  --line: #e6ebf3;
+  --panel: rgba(255, 255, 255, 0.86);
+  --surface: #fff;
+  --surface-muted: #f7f8fc;
+  --accent: #5b4df0;
+  --accent-soft: #eeecff;
+  --success: #2fe884;
+  --disabled: #d4d7e2;
+  --shadow: 0 24px 70px rgba(56, 78, 112, 0.12);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radius */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-xs: 11px;
+  --font-sm: 12px;
+  --font-body: 14px;
+  --font-md: 16px;
+  --font-lg: 20px;
+  --font-title: 22px;
+
+  /* Controls */
+  --control-xs: 28px;
+  --control-sm: 34px;
+  --control-md: 38px;
+  --control-lg: 44px;
+  --topbar-height: 50px;
+}

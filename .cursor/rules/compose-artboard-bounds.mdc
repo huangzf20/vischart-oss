@@ -1,0 +1,10 @@
+---
+description: Compose 画板边界必须按真实单位换算
+alwaysApply: true
+---
+
+# Compose 画板边界单位换算
+
+- mm/cm 转 px 必须调用 `physicalToPx` / `resolvePresetSize`，禁止手算。
+- 上限必须覆盖 `ARTBOARD_PRESET_GROUPS` 在最高 300 DPI 下的所有 preset。
+- 1000mm 在 96 DPI 约 3779px、在 300 DPI 约 11811px，禁止再放大 10 倍。

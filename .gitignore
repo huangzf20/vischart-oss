@@ -1,0 +1,14 @@
+node_modules/
+dist/
+tmp/
+.codegraph/
+.superpowers/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+.DS_Store
+.vercel
+.env*
+/.swc
+.output/
+.workflow-data/

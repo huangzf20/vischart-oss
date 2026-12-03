@@ -1,0 +1,37 @@
+---
+description: Dedicated SVG models are image models on AI Gateway — call generateImage, don't sanitize their output
+alwaysApply: true
+---
+
+# 专用 SVG 模型是 image model
+
+## 已犯错误（2026-08-09）
+
+做 AI SVG tab 时假设「SVG 只能靠文本大模型写代码」，于是用 `generateText` + Opus，再配一整套 `saxes` 白名单清洗、结构校验和一次自动修复。结果：
+
+1. 生成极慢（长 SVG 输出 + 90s 超时经常打满），成本高。
+2. 清洗层会重写专业模型的合法输出（渐变、mask、text 常被判危险或丢失）。
+3. Gateway 上其实有专用 SVG 模型：`quiverai/arrow-1.1`、`recraft/recraft-v4.1-pro`，`type: image`。
+
+## 正确用法
+
+```ts
+// Arrow 1.1：Gateway 只声明 model + prompt，没有 size / aspectRatio / providerOptions
+await generateImage({ model: 'quiverai/arrow-1.1', prompt, maxRetries: 0 });
+
+// Recraft：同一 raster id + 矢量 style，比例走 aspectRatio（无 21:9）
+await generateImage({
+  model: 'recraft/recraft-v4.1-pro',
+  prompt,
+  aspectRatio: '16:9',
+  maxRetries: 0,
+  providerOptions: { recraft: { style: 'vector_illustration' } },
+});
+```
+
+## 必须遵守
+
+1. 新增模型前先查 `https://ai-gateway.vercel.sh/v1/models` 的 `type`：`image` 一律走 `generateImage`，不要用 `generateText` 硬凑。
+2. **只传该模型文档声明的入参**，不要给 Arrow 传 size / aspectRatio / style 这类未声明参数。
+3. 专业 SVG 模型的输出按原样存储，不清洗、不校验结构、不做修复重生成。只做 media type 嗅探（`resolveMediaType`）确认是 SVG。
+4. 失败就返回错误提示，`maxRetries: 0`，不自动重试也不换模型重试。

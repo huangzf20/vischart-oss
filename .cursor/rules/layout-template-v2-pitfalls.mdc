@@ -1,0 +1,145 @@
+---
+description: LayoutTemplate v2 生成链路的坑（素材清理、AI 内容 schema、空槽位、结构化输出塌陷与日志）
+globs: src/lib/generation/**,server/api/admin/layout-templates/**,api/_lib/layoutTemplateAssets.ts
+alwaysApply: false
+---
+
+# LayoutTemplate v2：已犯的错
+
+## 1. 失败清理别按 id 整目录删
+
+`compileTemplateDraft` 编译失败时调了 `removeLayoutTemplateAssets(templateId)`，而它是 `list(templateId)` 后整目录 remove。**revise 复用已发布模板的 id**，于是一次改稿失败（模型重写全稿，schema 校验很容易不过）就把线上模板正在用的图全删了，Compose 里那个模板直接裂图。
+
+```ts
+// ❌ BAD
+await removeLayoutTemplateAssets(templateId);
+
+// ✅ GOOD — 只删本次上传的对象
+await removeLayoutTemplateAssetPaths([...generated.values()].map((a) => a.storagePath));
+```
+
+并发生成素材要用 `Promise.allSettled` 而不是 `Promise.all`：`all` 的早期 reject 会让还在跑的上传变成谁也不认的孤儿对象。
+
+## 2. AI 内容 schema 不要复用带样式字段的 runtime schema
+
+`LayoutContentFillSchema` 直接用了 `chartDataSchema`，它带 `series[].color` / `pointColors` / `pattern` / `rowColors` / `rowPatterns`。模型随手填一个颜色，渲染侧显式色优先级高于 palette（见 `color-editing-by-slot`），就把模板 palette 和 Brand 一起盖掉了。
+
+给 AI 的 schema 只放内容：`{ xAxis, series: [{ name, data }], edgeTargets? }`；确定性回填也过一遍 `toContentChartData` 剥样式。同时 `xAxis` 要 `.min(1)`——空数组能通过「series 与 xAxis 等长」的校验（0 === 0），结果是一张空图。
+
+## 3. 绑定没填上时，别留模板里的占位内容
+
+模板骨架自带 fallback 文案和示例数字（`createDefaultChartElement` 的 sample data）。模型漏填或数据被判非法时，只过滤不回填，等于把「Headline」「128%」这类编造数据发给用户，而且看不出是占位。
+
+顺序：normalize 过滤 → 用 page plan 回填缺失绑定 → **仍然没内容的绑定元素从画布删掉**，只留 warning。留空比留假数据好。
+
+## 4. 大嵌套 schema 会被模型「打包」成字符串
+
+Studio 草稿失败日志里 `slide` 是这样的：
+
+```
+"slide":"{\"background\":{...},\"elements\":[{...,\"letterSpacing\":-1,role\":\"headline\"}...
+```
+
+模型把整个 `slide` 子树序列化成一个 JSON 字符串（tool-input 结构化输出下，子树又大又深时 Claude 会这么干），而且手写转义在第一个元素就写坏了。坏在开头而不是结尾，说明不是 max_tokens 截断。
+
+四层对策，缺一层就还会复发：
+
+1. 提示词明说 `Nested JSON only: never send slide/elements/bindings/assets as a JSON string.`
+2. `repairModelJson`（= 解包字符串化子树 + 截断超长字符串）挂在所有 `generateObject` 的 `experimental_repairText` 上。只有内层 JSON 合法才救得回来。
+3. schema 不过时带着校验器抱怨重试一次；重试预算从首次尝试的 deadline 里扣，不够就不重试（函数总预算 300s，别让重试把 asset 生成挤掉）。
+4. 能由编译期推出的字段一律 optional（元素 `name`/`rotation`、chart `title`/`seriesLabel`/`palette`、image `alt`）。输出越短越不容易塌。
+
+### 已犯错误：日志有 Zod issues，重试却没拿到
+
+`generateTemplateDraft` 先算了 `failure = describeObjectGenerationFailure(error)`，日志里也能看到具体的 frame 坐标，但调用重试提示词时误传了 `error.message`。后者只有一句 `response did not match schema`，所以模型根本不知道要改哪些元素；当时却错误地对用户声称「重试会带具体错误」。
+
+```ts
+// ❌ BAD
+buildTemplateDraftRetryPrompt(prompt, error.message)
+
+// ✅ GOOD
+buildTemplateDraftRetryPrompt(prompt, failure)
+```
+
+重试测试必须让 `error.message` 保持泛化、让 `describeObjectGenerationFailure` 返回独有的具体 issue，并断言第二次请求包含该 issue；否则两个值相同时，测试会掩盖传错变量。
+
+## 5. 结构化输出失败别 `console.error(prefix, { error })`
+
+`NoObjectGeneratedError` 的 message 里带整个被拒绝的 value（十几 KB），`util.inspect` 在 ~10k 处截断，真正要看的 zod issues 全在被截掉的尾部，日志末尾只留一句 `11621 more characters`。而且不打 `finishReason` / `usage`，「输出被截断」和「结构塌了」这两种完全不同的失败根本分不出来。
+
+用 `describeObjectGenerationFailure(error)`：先 `finishReason` + token 数 + textChars，再 zod issue 的 path/message，最后才给 600 字符的原始输出样本，并且以**字符串**形式传给 `console.error`（传对象才会被 inspect 截断）。
+
+## 6. 别让模型自己去表里查画布尺寸
+
+提示词只给了 `artboardPresetId: poster-normal`，尺寸要模型自己去 system prompt 那张 `poster-normal 794x1123 · ...` 的表里查。它不查，按脑子里的 1000 宽画，于是 `x=62 width=900` 溢出，编译时报 `Element title frame is outside artboard`。
+
+1. 用户指定了预设就把像素写死在 user prompt 里：`canvas is exactly 794x1123 px` + `x + width <= 794, y + height <= 1123`。
+2. 几何校验放进**草稿 schema**（`artboardPresetId` 就在草稿里，尺寸查得到）。这样它是一次 schema 失败 → 走重试，而不是一个编译错误 → 整稿报废。
+3. `compileTemplateDraft` 在**生图之前**再挡一道。原来的顺序是「生成全部素材 → 上传 → 最后 `LayoutTemplateSchema.safeParse`」，几何错会在花完所有图片钱之后才报出来。
+4. 错误信息带上数字（`title (x 62–962, y 40–130)`）和画布尺寸。只说「outside artboard」，模型改不动。
+
+## 7. 每个文字和图表都必须有 binding
+
+slide 上的 `content` / `data` 看起来像「写死的」，那是骨架预览占位。Compose 真正能改写的只有 `bindings`。schema 曾经允许空 `bindings.text` / `bindings.chart`，模型把文案写进元素后就不填 binding，生成出来的模板等于死稿。
+
+```ts
+// ❌ BAD — 有文字却没有槽位
+bindings: { text: [], chart: [], brand: [...] }
+
+// ✅ GOOD — 每一个 text / chart 都有对应 binding
+bindings: {
+  text: [
+    { elementId: 'headline', hint: '...', minChars: 4, maxChars: 60, kind: 'copy' },
+    { elementId: 'insights-label', hint: 'Section label', minChars: 4, maxChars: 40, kind: 'copy' },
+  ],
+  chart: [{ elementId: 'revenue-chart', hint: 'Quarterly revenue' }],
+  brand: [...],
+}
+```
+
+草稿 schema 与运行时 schema 都用 `describeMissingContentBindings` 拒绝漏绑。提示词写死「EVERY text / EVERY chart MUST have a binding」；重试提示禁止把 bindings 当成可省略字段。
+
+## 8. Studio 起草必须拉长 Node fetch，按模型选择路由
+
+Gateway 仪表盘 499 + 约 60s + `other side closed`：`generateObject` 是非流式，对端生成完才回 HTTP 头。Node 默认 `headersTimeout` 先关连接，Gateway 记成客户端取消。默认模型为 `anthropic/claude-sonnet-5.5`，由 Gateway 自动选择兼容提供商。只有通过 `GENERATION_MODEL` 切回 OpenAI 时才钉死 OpenAI，避免 `*-fast` 被路由到其他提供商后丢失该变体。
+
+```ts
+// ❌ BAD — 字符串 model + 默认 fetch
+generateObject({ model: 'anthropic/claude-sonnet-5.5', abortSignal })
+
+// ✅ GOOD
+generateObject({
+  model: longRunningGateway(model),
+  providerOptions: model.startsWith('openai/')
+    ? { ...OPENAI_OBJECT_PROVIDER_OPTIONS, gateway: OPENAI_GATEWAY_ROUTING }
+    : undefined,
+  maxRetries: 0,
+  abortSignal,
+})
+```
+
+`longRunningGateway` 的 undici Agent 把 headers/body timeout 拉到函数预算。
+
+OpenAI structured outputs 还要求 `required` 包含 `properties` 里每一个键。草稿里大量 `.optional()`（`image.fit` 等）会被 Gateway 直接拒：`Invalid schema for response_format`。使用 OpenAI 模型时传 `providerOptions.openai.strictJsonSchema: false`；Claude 不传这些 OpenAI 专用参数。结果仍由 Zod 校验。
+
+## 9. `generateObject` 必须 `maxRetries: 0`，不要和 AbortSignal 叠重试
+
+默认 `maxRetries: 2`。第一次被 `AbortSignal.timeout` 掐死后，SDK 还用**同一个已 abort 的 signal** 再打两次，日志变成：
+
+```
+AI_RetryError: Failed after 3 attempts. Last error: Invalid error response format: Gateway request failed: The operation was aborted due to timeout
+```
+
+真正的原因是超时，被包装成「Invalid error response format」。和 `imageGen` 是同一类坑。schema 失败的那一次重试是我们自己写的，不要交给 SDK。
+
+```ts
+// ❌ BAD — 默认会连打 3 次
+generateObject({ abortSignal: AbortSignal.timeout(timeoutMs), ... })
+
+// ✅ GOOD
+generateObject({ maxRetries: 0, abortSignal: AbortSignal.timeout(timeoutMs), ... })
+```
+
+## 10. Brand 字体是全局的，不是 per-element binding
+
+图表无条件套 brand 字体、文字却只在有 `text.fontFamily` binding 时才套，会出现「标题品牌字体 + 副标题系统字体 + 图表品牌字体」。字体统一全局套（和编辑器 `brandApply` 一致），binding 只留颜色槽位。同理 `applyChartBrand` 不改图表文字颜色，生成链路也别改，否则用户在编辑器点一次 Apply Brand 画面会再变一次。

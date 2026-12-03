@@ -1,0 +1,22 @@
+---
+description: 分享页和模板预览必须等字体加载完再画，且不要把上传字体当成 Google Font
+alwaysApply: true
+---
+
+# 只读预览等字体就绪再画
+
+## 已犯错误（2026-08-13，分享页 / 模板详情自定义字体）
+
+编辑器靠 `useBrandFonts` 把 Brand 列表装进 `document.fonts`。分享链接和模板详情**没有 Brand API**，只靠 `CanvasDocument.fontAssets`（上传）和元素 `fontFamily`（Google）。当时：
+
+1. `useCanvasFonts` 先等上传 `FontFace.load` 再加载 Google；上传卡住就把 Google 拖死。
+2. 画布在字体就绪前就渲染。文字 CSS 稍后可能自己换字形；**ECharts canvas 会把回退字形画死**，字体到了也不重绘。
+3. 收集 Google faces 时没先 `registerCanvasFontAssets`，上传 family 被当成 Google Font 去拉 stylesheet。
+
+## 必须遵守
+
+1. 分享页 / 模板详情只用 document 上的字体清单，不要查 Brand。
+2. `useCanvasFonts` 并行加载上传 + Google，返回 `boolean`；只读预览 `loading || !fontsReady` 再画 artboard。
+3. 收集 `collectCanvasDocumentGoogleFontFaces` **之前**先 `registerCanvasFontAssets(fontAssets)`。
+4. 图表预览监听 `document.fonts` 的 `loadingdone` 后强制 `setOption`。
+5. 选中 Brand 上传字体时写入 `fontAssets`（`embedUsedUploadedBrandFonts`），否则分享文档里没有加载路径。

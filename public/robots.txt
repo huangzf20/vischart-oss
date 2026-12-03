@@ -1,0 +1,36 @@
+# Allow traditional and AI search crawlers (GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: *
+Allow: /
+
+# App surfaces (auth / editor) — keep crawl budget on marketing pages
+Disallow: /auth/
+Disallow: /canvas/
+Disallow: /projects
+Disallow: /compose
+Disallow: /charts
+
+Sitemap: https://vischart.com/sitemap.xml

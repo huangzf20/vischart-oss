@@ -1,0 +1,40 @@
+---
+description: server/ 与 api/ 不在 tsconfig 里，改完必须单独跑一次类型检查
+alwaysApply: true
+---
+
+# `server/` 和 `api/` 不受 `tsc -b` 保护
+
+## 已犯错误（2026-08-11，错误信息脱敏改造）
+
+改了 15 个接口的 catch 分支后跑 `npx tsc -b` 全绿，就以为没问题。实际上 `tsconfig.app.json` 只 `include: ["src"]`，`tsconfig.node.json` 只收 `vite.config.ts` 和几个显式列出的文件——**服务端代码一行都没被检查**。
+
+单独跑一次才发现 `server/api/feedback.post.ts` 里有：
+
+```ts
+// ❌ BAD — PostgrestBuilder 只实现了 then，没有 catch
+await admin.from('user_feedback').delete().eq('id', feedbackId).catch(() => {});
+
+// ✅ GOOD
+await Promise.resolve(
+ admin.from('user_feedback').delete().eq('id', feedbackId),
+).catch(() => {});
+```
+
+这行在错误处理分支里，一旦触发就是 `TypeError: ....catch is not a function`，把清理逻辑和 500 响应一起冲掉。
+
+## 必须遵守
+
+1. 改 `server/**` 或 `api/**` 之后，除了 `tsc -b`，再跑一次：
+
+```bash
+npx tsc --noEmit --ignoreConfig --strict --skipLibCheck \
+ --module esnext --moduleResolution bundler --target es2022 \
+ --lib es2022,dom --jsx react-jsx --resolveJsonModule \
+ $(find server api -name '*.ts' ! -name '*.test.ts' | tr '\n' ' ')
+```
+
+已知的既有报错（`generate.post.ts` 的 workflow 重载）可忽略，只看自己新引入的。
+
+2. `vite build` 只能发现导入/语法错误，发现不了类型错误，别拿它当类型检查。
+3. Supabase 的 query builder（`from().select()/insert()/delete()`）是 thenable **不是 Promise**：只能 `await` 或 `.then(ok, err)`，要用 `.catch` 先 `Promise.resolve()` 包一层。storage 的 `.upload()/.remove()` 返回真 Promise，两者不一样。

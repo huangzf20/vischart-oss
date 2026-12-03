@@ -1,0 +1,11 @@
+# 多 Tab 面板：共享 error 切 tab 必须清空
+
+## 已犯错误（2026-08-12，AI Images）
+
+`AiImagePanel` 的 `submitError` 同时服务 Generation（生成失败 / 优化失败）和 Editing（选图读文件失败）。Generation 报「Not enough credits」后点 Edit / 切到 Editing，错误仍挂在面板层，原样出现在 Editing 顶部。
+
+## 必须遵守
+
+1. **面板级 `error` / `submitError` 若跨多个 tab 复用**，切换 tab（含 `openInEditTab`、外部 `request` 跳转）时必须先清空，或按 tab 分状态。
+2. **子表单有自己的 error 时**，父面板不要把其它 tab 的失败消息继续渲染在当前 tab 上方。
+3. Tab 切换入口统一走 `switchTab`（或等价），不要散落 `setTab` 导致漏清。

@@ -1,0 +1,11 @@
+# Plaza 点赞数：记录表只防重，计数直接 ±1
+
+## 已犯错误（2026-08-06）
+
+`togglePlazaTemplateLike` 在插入/删除 `plaza_template_likes` 后调用 `syncProjectLikesNum`，按记录表 `count(*)` 回写 `projects.likes_num`。过严：用户只要求记录表判断「是否赞过、避免重复赞」；未重复则 `likes_num + 1`（取消赞则 `-1`，下限 0）。
+
+## 必须遵守
+
+1. **`plaza_template_likes` 只做存在性判断**（likedByMe / 防重复），不要用它重算展示计数。
+2. **成功点赞 → `likes_num + 1`；成功取消 → `likes_num - 1`（≥ 0）**。
+3. 列表排序与展示继续读 denormalized 的 `projects.likes_num`。

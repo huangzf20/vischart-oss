@@ -1,0 +1,15 @@
+---
+description: 禁止用 document 作局部变量名，避免盖住全局 DOM document
+alwaysApply: true
+---
+
+# 勿用 `document` 作局部变量名
+
+## 已犯错误（2026-08-03，分享页白屏）
+
+`SharedCanvasPage` 写了 `const document = payload?.document`，盖住全局 `document`。随后访问 `document.documentElement` 在值为 `null` 时抛错，整页白屏。
+
+## 必须遵守
+
+- 画布/业务文档命名为 `canvasDocument`、`doc` 等
+- 需要 DOM 时用 `globalThis.document`

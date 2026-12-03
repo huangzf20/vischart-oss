@@ -1,0 +1,46 @@
+---
+description: 颜色编辑控件按可着色槽位建模；ECharts 调色板必须自己按下标解析
+alwaysApply: true
+---
+
+# 颜色编辑按槽位，不按颜色值
+
+## 已犯错误（2026-08-09，ECharts 调色板游标）
+
+只改了 Colors 控件的模型，没改渲染侧。ECharts 的 `getColorFromPalette` 用的是一个**递增游标**，只有「没有显式颜色」的 series / data item 才会消耗一个槽位。于是给 series 0 设了黑色后，series 1 不再拿 `palette[1]`，而是拿到 `palette[0]`——把黄色画成了红色。
+
+```ts
+// ❌ BAD — 没颜色就交给 ECharts 循环，前面有人显式上色就会整体错位
+itemStyle: { ...(entry.color ? { color: paint(entry.color) } : {}) }
+
+// ✅ GOOD — 自己按下标解析，index → color 恒定
+itemStyle: { color: paint(entry.color ?? ctx.palette[i % ctx.palette.length] ?? '#4285f4') }
+```
+
+`colorBy: 'data'` 同理（饼图 / categoryBar 的每个 data item）。已在 `buildBarOption`、`buildLineOption`、`singleValueItems`、`buildRadarOption` 里改成显式解析。
+
+## 必须遵守（渲染侧）
+
+- 新增 / 修改 series-cycled 或 row-cycled 图表时，**不要依赖 ECharts 顶层 `color` 自动循环**，一律 `entry.color ?? palette[index % palette.length]` 显式写进 `itemStyle` / `lineStyle`。
+- 渲染侧的取色表达式必须和 `chartColors.ts` 里槽位的取色表达式一致，否则色块和画布对不上。
+
+## 已犯错误（2026-08-09，Chart Colors）
+
+Properties → Data → Colors 用 `collectChartColors` 收集「图表用到的去重颜色」，点击色块走 `replaceChartColor(element, from, to)` 做全局查找替换。两个后果：
+
+1. 调色板比系列/分类少时，`palette[index % palette.length]` 会绕回同一个颜色，多个系列被判定为同一个 `from`，改一个全变。
+2. 两个系列/分片颜色相同就被去重成一个色块，之后永远只能一起改。
+
+用户看到的现象：Grouped Bar 改左边那个色块，两组柱子一起变黑。
+
+## 已犯错误（2026-08-11，Diverging Bar Data Colors）
+
+Diverging bar 渲染读的是 `chartSettings.divergingLeftColor` / `divergingRightColor`（新建时就有默认值），但 Data → Colors 按 `palette[0]` / `palette[3]` 做 value 替换。改 palette 画布不变。
+
+## 必须遵守
+
+1. 颜色列表按**可独立着色的槽位**建模（系列 / 分类 / 固定角色），一个槽位一个控件，颜色相同也不合并。
+2. 写入只落到该槽位自己的字段（`series[i].color`、`rowColors[i]`、必要时同步 `pointColors[i]`），不要遍历整个 element 替换颜色值。
+3. 槽位显示的颜色必须按真实渲染优先级解析（cell > row > series > palette），否则色块显示的颜色和画布上画出来的不是一个。
+4. 槽位数量可能很多时用折叠，不要靠去重来缩短列表。
+5. 图表用 **chartSettings 固定角色色** 上色时（diverging left/right、visualMap min/max 等），Data → Colors 槽位必须读写这些 settings 字段（`kind: 'setting'`），不要只改 palette。

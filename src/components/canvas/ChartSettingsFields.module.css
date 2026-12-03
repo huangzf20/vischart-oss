@@ -1,0 +1,240 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: var(--font-sm);
+  font-weight: 750;
+}
+
+.fieldMuted {
+  color: var(--muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  border: 1px solid #dfe3ef;
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  color: var(--ink);
+  background: var(--surface);
+  outline: none;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: var(--font-sm);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 14px;
+  height: 14px;
+  accent-color: #185abc;
+}
+
+.axisToggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.fieldRow .field {
+  margin-bottom: 0;
+}
+
+.axisToggles .toggle {
+  margin-bottom: 10px;
+}
+
+/* Modal side-panel: match ChartDataTableModal settings look */
+.modal .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.modal .field > span {
+  color: #667085;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.modal .field input,
+.modal .field select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #e4e7ef;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff;
+  cursor: pointer;
+}
+
+.modal .field input[type='number'] {
+  cursor: text;
+}
+
+.modal {
+  gap: 12px;
+}
+
+.modal .toggle {
+  margin-bottom: 0;
+  color: #3f4656;
+  font-size: 13px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.modal .toggle input {
+  width: auto;
+  height: auto;
+  accent-color: #5b6cff;
+}
+
+.modal .axisToggles {
+  gap: 12px;
+}
+
+.modal .axisToggles .toggle {
+  margin-bottom: 0;
+}
+
+.textStyleBlock {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.textStyleLabel {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.textStyleRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px 28px;
+  gap: 6px;
+  align-items: center;
+}
+
+.fontSizeInput {
+  width: 100%;
+  height: 28px;
+  border: 1px solid #dfe3ef;
+  border-radius: var(--radius-sm);
+  padding: 0 6px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+}
+
+.modal .textStyleBlock {
+  margin-bottom: 0;
+}
+
+.modal .textStyleLabel {
+  color: #667085;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.modal .fontSizeInput {
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid #e4e7ef;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.seriesMultiSelect {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #e4e7ef;
+  border-radius: 10px;
+  background: #fff;
+  max-height: 160px;
+  overflow: auto;
+}
+
+.seriesMultiSelectItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #3f4656;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.seriesMultiSelectItem input {
+  width: auto;
+  height: auto;
+  accent-color: #5b6cff;
+}
+
+.seriesMultiSelectEmpty {
+  margin: 0;
+  color: #98a2b3;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sunburstColorList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #e4e7ef;
+  border-radius: 10px;
+  background: #fff;
+  max-height: 200px;
+  overflow: auto;
+}
+
+.sunburstColorList .field {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sunburstColorList .field > span {
+  font-size: 12px;
+  color: #3f4656;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

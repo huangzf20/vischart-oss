@@ -1,0 +1,10 @@
+---
+description: 已执行的数据库迁移只能追加修正
+alwaysApply: true
+---
+
+# 已执行迁移不可改写
+
+- Supabase 上已经执行过的 migration 不得删除、改名或用同一版本替换内容。
+- 修正已上线 schema 时必须新增更高版本 migration，并同时兼容旧库与 fresh database。
+- 改迁移前先确认远端是否执行过；若执行过，禁止把改写后的同版本文件当成升级方案。

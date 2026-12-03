@@ -1,0 +1,33 @@
+---
+description: Recraft SVG on AI Gateway must use style vector_illustration, never *-vector model ids
+alwaysApply: true
+---
+
+# Recraft SVG on AI Gateway
+
+## 已犯错误（2026-08-06）
+
+为让 AI Image Format=SVG，把模型 remap 成 `recraft/recraft-v4.1-vector`（以及 `recraft/recraftv4_1_vector`）。Gateway `/v1/models` **没有**任何 `*-vector` slug，请求直接 `model_not_found`。随后误判「Gateway 不支持 SVG」并去掉了选项。
+
+## 正确用法（已实测）
+
+Gateway 上用 **同一个** raster 模型 id，通过 provider options 要矢量：
+
+```ts
+await generateImage({
+  model: 'recraft/recraft-v4.1', // 或 v3 / v2 等已上架的 Recraft id
+  prompt: '...',
+  providerOptions: {
+    recraft: { style: 'vector_illustration' },
+  },
+});
+```
+
+返回的 `b64_json` 是 SVG 文本（以 `<svg` 开头），不是位图。`imageGen.resolveMediaType` 已按字节嗅探纠正 AI SDK 的 `image/png` 误标。
+
+## 必须遵守
+
+1. **禁止** remap 到 `recraft/*-vector` / `recraftv*_vector` Gateway 模型 id。
+2. Recraft 的 SVG = `style: 'vector_illustration'`（必要时可再加 `responseFormat`，但 style 是关键）。
+3. 编辑侧的 image-input / vectorize 若仍 404，与文生 SVG 是两条路径，不要混为一谈。
+4. 文生 SVG 现在只在 SVG tab（`aiSvgOptions.ts` + `svgGen.ts`），Generation tab 的 Format 只有位图；不要再往 `providerOptionsForFileFormat` 里加 SVG 分支。

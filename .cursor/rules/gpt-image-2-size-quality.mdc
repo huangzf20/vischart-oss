@@ -1,0 +1,28 @@
+---
+description: gpt-image-2 size follows UI 1K/2K/4K; do not treat as fixed 1024-only
+alwaysApply: true
+---
+
+# gpt-image-2 Size / Quality
+
+## 已犯错误（2026-08-06）
+
+把 `gpt-image-2` 当成旧 GPT Image：只用 `1024x1024` / `1536x1024` / `1024x1536`，并在测试里写「ignores quality」。UI 的 1K/2K/4K 对 GPT 无效，用户以为分辨率没跟上。
+
+## 正确用法（官方）
+
+`gpt-image-2` 的 `size` 支持满足约束的任意 `WxH`：
+
+- 边长 ≤ 3840，且为 16 的倍数
+- 长短边比 ≤ 3:1
+- 总像素 ∈ [655360, 8294400]
+
+UI 的 1K/2K/4K 经 `resolveGptImage2Size` 映射为 long-edge 目标（1024 / 2048 / 3840）再 clamp。默认 Quality 为 **1K**（控制费用）。
+
+OpenAI 另有 `quality: low|medium|high`（画质/成本），与分辨率档位不是一回事；未接时不要把 UI 改成 low/medium/high。
+
+## 必须遵守
+
+1. **禁止**再假设 gpt-image-2 只有三档离散尺寸或「忽略 quality」。
+2. 分辨率走 `size`；Gemini 仍走 `imageConfig.imageSize: 1K|2K|4K`。
+3. DALL·E / 旧 gpt-image 可继续用离散表；逻辑分支按 `gpt-image-2` 判断。

@@ -1,0 +1,22 @@
+---
+description: 普通文本生成达到 token 上限仍是有效输出
+globs: "{src/lib/generation/**/*.ts,server/api/**/*.ts,docs/superpowers/**/*.md}"
+alwaysApply: false
+---
+
+# 普通文本达到 token 上限不等于失败
+
+## 已犯错误（2026-08-10，提示词优化 spec review）
+
+把结构化输出在 `finishReason: 'length'` 时可能无法解析的规则，错误套用到
+`generateText` 普通文本输出，建议把达到 token 上限视为失败并退款。
+
+## 必须遵守
+
+- `maxOutputTokens` 是普通文本输出长度的硬上限。
+- `generateText` 返回非空 `text` 即可作为成功结果；不要仅因
+  `finishReason === 'length'` 判定失败。
+- 模型调用已产生费用时，不能因达到 token 上限而退款。
+- 只有调用抛错、响应不可用或业务明确要求完整结构且无法解析时，才走失败逻辑。
+- 需要字符上限时，在系统提示词中明确要求，并在服务端做字符级兜底；不要混淆
+  token 上限与字符上限。

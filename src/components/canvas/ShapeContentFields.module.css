@@ -1,0 +1,36 @@
+/* Separate from Pattern / Pattern size above — that block often ends with
+   patternScaleField (margin-bottom: 0), so Fill Image was flush against it. */
+.fillImageField {
+  margin-top: 10px;
+}
+.fillImageRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fillImagePreview {
+  flex: none;
+  width: 44px;
+  height: 32px;
+  border: 1px solid #dfe3ef;
+  border-radius: var(--radius-sm);
+  background-color: #f1f3f9;
+  background-position: center;
+  background-size: cover;
+}
+.transformSection {
+  display: grid;
+}
+.transformSection > label {
+  gap: 2px;
+  margin-bottom: 0;
+}
+.transformSection > label > input[type='range'] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  height: 22px;
+}
+.resetPosition {
+  margin-bottom: 16px;
+}

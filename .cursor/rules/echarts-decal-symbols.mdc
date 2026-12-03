@@ -1,0 +1,27 @@
+---
+description: ECharts decal 图纹的路径与尺寸规则
+globs: src/lib/{chartPatterns,chartOptions}.ts
+alwaysApply: false
+---
+
+# ECharts decal 自定义图纹
+
+## 已犯错误（2026-08-11）
+
+把波浪、回纹、交叉纹写成开放 SVG 线段，直接作为 `decal.symbol: 'path://...'`。ECharts 的 symbol 按填充形状绘制，开放路径会被隐式闭合，容易出现三角块或畸形图案。
+
+放大 Dots 时只改 `symbolSize`，却保留 `dashArrayX/Y: [1, 8]`。前面的 `1` 将符号单元限制在约 1px，导致 `symbolSize` 调大后画布上仍然几乎看不见。
+
+## 已犯错误（2026-08-11，图标图纹）
+
+新增图标图纹时，Home 画成「窄屋顶 + 竖条」，Arrow 画成「三角头 + 竖条」。单看没问题，平铺到约 10px 的 decal 单元后两者几乎一模一样，选择器里成了两个重复色块。Square 又只有 16×24 单位，比同组图标明显小一圈。
+
+## 必须遵守
+
+1. 自定义 decal symbol 必须是闭合的填充轮廓，路径以 `Z` 结束。
+2. 不要假设 SVG path 会按 stroke 线条渲染；需要线纹时画成有厚度的闭合带状区域。
+3. 调整 symbol 实际尺寸时，同时检查 `dashArrayX/Y` 的绘制段长度；`symbolSize` 只是相对单元尺寸。
+4. 为自定义路径闭合和关键图纹尺寸保留测试。
+5. decal 单元只有约 10px，**只画粗壮剪影**，不要描边型或带细节的图标；相近轮廓（房子/箭头、星/花）只保留一个。
+6. 新增图标后**必须实际渲染平铺效果再定稿**，不能只看单个图标。用 `zrender` 的 `createFromString(...).getBoundingRect()` 断言每个图标在 24×24 网格内尺寸相当，避免某个图标明显偏小。
+7. 图标 path 与选择器预览必须共用同一份数据和瓦片几何（`CHART_PATTERN_ICON_TILE` / `CHART_PATTERN_ICON_VIEWPORT`），不要在 UI 里另写一套近似图形。

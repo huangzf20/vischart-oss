@@ -1,0 +1,17 @@
+---
+description: UI design guardrails for screenshot-based edits
+globs: src/**/*.{tsx,css}
+alwaysApply: false
+---
+
+# UI Design Guidelines
+
+- When the user provides a UI screenshot, treat it as a scale, spacing, hierarchy, and visual-weight reference. Do not exaggerate sizes, padding, radius, shadows, or icon stroke weight.
+- Match proportions before inventing style. Estimate sizes relative to nearby text, toolbar height, and existing controls in the app.
+- Preserve existing interaction semantics unless the user explicitly asks to change them. For example, do not replace a back button with a save indicator unless requested.
+- Keep screenshot-driven edits tightly scoped to the referenced area. Do not restyle unrelated panels, rails, buttons, typography, or backgrounds.
+- Prefer understated, product-grade UI for editor chrome: compact controls, muted neutral icons, clear spacing, and minimal decoration.
+- For toolbar icons, default to the existing visual scale first. Increase icon size only when the screenshot clearly supports it.
+- If a screenshot is blurry, cropped, or ambiguous, ask for confirmation before making a subjective visual decision.
+- After a UI edit, compare against the screenshot for the obvious failures first: too large, too small, wrong spacing, wrong alignment, wrong visual emphasis.
+- The UI design style should be clear, concise, and aesthetically pleasing, with high contrast and a style similar to Google products.

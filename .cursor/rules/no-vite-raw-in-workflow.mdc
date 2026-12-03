@@ -1,0 +1,17 @@
+---
+description: Workflow 不要用 Vite 专属语法（?raw、define 全局量）
+alwaysApply: true
+---
+
+# 服务端 bundle 不要用 Vite 专属语法
+
+## 已犯错误（2026-08-26）
+
+1. `canvasDraftPrompts.ts` 写了 `import x from './canvasDraftReference.md?raw'`。Vite / vitest 能过，Vercel `npm run build` 走 Workflow esbuild，没有 `.md` loader。
+2. `src/lib/supabase.ts` 顶层读 `__SUPABASE_URL__`。这是 Vite `define` 的构建期标识符，不是环境变量。Compose workflow 经 `fonts → brandFonts` 打进这个文件，esbuild 不替换它，step 一加载就 `ReferenceError`，页面卡在 Queued。
+
+## 必须遵守
+
+1. generation / workflow 消费的长文本，写成 `.ts` 字符串导出。不要 `?raw` / `.md` import，也不要配 bundler loader。
+2. Supabase 公钥配置直接读 `NEXT_PUBLIC_SUPABASE_URL` / `SUPABASE_URL`（以及对应的 anon / publishable key）。不要再发明 `__SUPABASE_URL__` 这类 Vite `define` 全局量。
+3. 浏览器靠 Vite `envPrefix: ['VITE_', 'NEXT_PUBLIC_']` + `import.meta.env`；workflow / server 靠 `process.env`。

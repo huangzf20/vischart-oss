@@ -1,0 +1,68 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 9998;
+  /* The chrome layer disables hit testing; the crop UI opts back in. */
+  pointer-events: auto;
+}
+.backdrop {
+  position: absolute;
+  background-repeat: no-repeat;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 16, 28, 0.62);
+}
+.window {
+  position: absolute;
+  background-repeat: no-repeat;
+  outline-color: #ffffff;
+  outline-style: solid;
+  cursor: move;
+  touch-action: none;
+}
+.handle {
+  position: absolute;
+  box-sizing: border-box;
+  border-color: #185abc;
+  border-style: solid;
+  border-radius: 2px;
+  background: #ffffff;
+  touch-action: none;
+}
+.actions {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  transform-origin: top center;
+}
+.actions > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(24, 34, 49, 0.22);
+}
+.cancel {
+  color: #3f4656;
+  background: #ffffff;
+  border-color: #dfe3ef;
+}
+.cancel:hover {
+  background: #f2f4fa;
+}
+.confirm {
+  color: #ffffff;
+  background: #185abc;
+}
+.confirm:hover {
+  background: #14489a;
+}

@@ -1,0 +1,122 @@
+:global(body:has([data-legal-page])) {
+  min-width: 320px;
+  background: #f7f9fc;
+}
+
+.page {
+  --legal-canvas: #f7f9fc;
+  --legal-ink: #172033;
+  --legal-muted: #5b667c;
+  --legal-line: #d9dfe9;
+  --legal-blue: #3157f6;
+  min-height: 100vh;
+  color: var(--legal-ink);
+  font-family: "Avenir Next", "Manrope", "Segoe UI", sans-serif;
+  background:
+    linear-gradient(rgba(23, 32, 51, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 32, 51, 0.015) 1px, transparent 1px),
+    var(--legal-canvas);
+  background-size: 32px 32px;
+}
+
+.inner {
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 56px 0 80px;
+}
+
+.brand {
+  margin: 0 0 28px;
+  color: var(--legal-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.inner > h1 {
+  margin: 0 0 10px;
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.effective {
+  margin: 0 0 36px;
+  color: var(--legal-muted);
+  font-size: 14px;
+}
+
+.section {
+  margin: 0 0 28px;
+  scroll-margin-top: 24px;
+}
+
+.section > h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.section p,
+.section li {
+  margin: 0 0 10px;
+  color: #2a3346;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.section ul {
+  margin: 0 0 10px;
+  padding-left: 1.2em;
+}
+
+.section li {
+  margin-bottom: 6px;
+}
+
+.section a {
+  color: var(--legal-blue);
+  text-decoration: underline;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--legal-line);
+  color: var(--legal-muted);
+  font-size: 13px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.links a,
+.footer a {
+  color: var(--legal-blue);
+  text-decoration: none;
+}
+
+.links a:hover,
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (max-width: 1050px) {
+  .inner {
+    width: min(760px, calc(100% - 40px));
+    padding-top: 40px;
+  }
+}

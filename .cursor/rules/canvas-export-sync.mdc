@@ -1,0 +1,32 @@
+---
+description: Keep canvas export in sync when canvas element model/rendering changes
+globs: src/lib/canvasModel.ts,src/components/canvas/**/*.{ts,tsx},src/lib/canvasExport.ts,src/lib/curvedText.ts,src/lib/canvasShapes.ts,src/lib/gradientPaint.ts,src/lib/colorPalettes.ts,src/lib/textMeasure.ts
+alwaysApply: false
+---
+
+# Canvas Element Changes Must Update Export
+
+When changing how canvas elements look, behave, or what fields they store, **also update export** if the change affects the rendered result.
+
+## Export entry points
+
+- `src/lib/canvasExport.ts` — PNG / JPEG / PPTX and slide thumbnails
+- Shared draw helpers used by both canvas UI and export (prefer these): e.g. `src/lib/curvedText.ts`, shape builders, gradient paint
+
+## Checklist
+
+1. **Model field added/changed** on `TextElement` / `ShapeElement` / `ImageElement` / `ChartElement` / slide background → teach `draw*` paths in `canvasExport.ts` (and PPTX branch if raster vs native differs).
+2. **Visual-only canvas change** (new renderer, effect, layout) → export must match; if DOM/SVG-only, add a canvas2d (or rasterize-to-image) path for export.
+3. **PPTX**: features PPTX cannot express natively (curved text, complex shapes, gradients, Iconify/OpenMoji icons) → rasterize that element to an image, same as shapes already do.
+4. **Thumbnails** use `renderSlideThumbnailDataUrl` → fixing `renderSlideCanvas` / `draw*` usually covers them; still smoke-check if layout differs.
+
+## Do not
+
+- Leave export drawing straight/old geometry after the live canvas gained a new visual mode.
+- Assume “DOM screenshot export” — this project redraws via canvas2d / pptxgen.
+
+## 已犯错误（2026-08-26，渐变导出变粉）
+
+画布 rect 用 CSS `backgroundImage: linear-gradient(...)`，浏览器接受无 `%` 的停点（`rgba(4,20,42,0.98), rgba(...)`）。导出走 `parseGradientCss` → `createCanvasGradientPaint`。解析器曾经要求 `color N%`，AI 稿常省略偏移 → 解析失败 → `fillStyle` 被设成整段 CSS 字符串（canvas2d 非法，赋值被忽略）→ `fill()` 用上一个元素留下的颜色，看起来像随机粉/彩底。
+
+`parseGradientCss` 必须按 CSS 补齐缺省偏移（首 0%、末 100%）。解析仍失败时不要把 CSS 渐变字符串交给 `fillStyle`。

@@ -1,0 +1,12 @@
+---
+description: Keep product UI copy in English
+globs: src/**/*.{ts,tsx,css}
+alwaysApply: false
+---
+
+# UI Language
+
+- Keep all product-facing UI copy in English.
+- Treat user-provided screenshots as layout and interaction references only, unless the user explicitly asks to reproduce or follow their text.
+- If the user explicitly asks to follow screenshot copy or localization, that explicit request overrides the English default for that UI area.
+- Do not introduce Chinese labels, default object names, sample chart titles, form labels, or test fixture copy into `src`.

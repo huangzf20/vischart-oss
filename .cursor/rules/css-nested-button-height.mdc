@@ -1,0 +1,52 @@
+---
+description: 禁止父级后代选择器穿透嵌套控件；UI 异常先查 computed style 来源
+alwaysApply: true
+---
+
+# CSS：父级后代选择器勿穿透嵌套控件
+
+## 已犯错误（2026-08-03，Share 开关）
+
+ShareDialog 挂在 `CanvasPage` 的 `.actions` 下。父级写了：
+
+```css
+/* ❌ BAD — 命中弹层内所有 button，把开关撑成 --control-sm */
+.actions button {
+  height: var(--control-sm);
+  padding: 0 11px;
+}
+```
+
+开关自己的 `height: 22px` 被盖掉（`.actions button` 特异性更高），看起来又高又丑。根因不是开关 CSS，是祖先选择器穿透。
+
+## 已犯错误（2026-08-05，AI Image Ratio 文字发灰）
+
+`AiImagePanel` / `AiImageEditForm` 的 `.controlField span` 命中了 `AiImageRatioPicker` 内部的 `triggerLabel` span，把可选的比例文字染成 `#8b8fa5`，看起来像禁用。
+
+```css
+/* ❌ BAD */
+.controlField span { color: #8b8fa5; }
+
+/* ✅ GOOD — 只样式字段标签 */
+.controlField > span { color: #8b8fa5; }
+```
+
+## 必须遵守
+
+1. **工具栏 / 表单字段容器里的元素规则只写直接子级**，不要用后代选择器扫进 picker / dialog / popover / menu：
+
+```css
+/* ✅ GOOD */
+.actions > button,
+.downloadMenuAnchor > button {
+  height: var(--control-sm);
+}
+
+.controlField > span {
+  color: #8b8fa5;
+}
+```
+
+2. **嵌套控件样式异常时，先在 DevTools 看 computed style 被谁覆盖**，再改本组件 CSS。不要反复盲改尺寸/视觉/颜色。
+
+3. 用 `<button>` 做开关时，本组件必须显式 `padding: 0`、`appearance: none`，并确认没有更高特异性的祖先 `button` 规则在生效。

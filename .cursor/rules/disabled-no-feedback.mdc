@@ -1,0 +1,11 @@
+# 不可用操作勿只 disabled
+
+## 已犯错误（2026-08-06，AI Image Edit）
+
+SVG 源图上 To SVG / Upscale 被 `disabled`，点击无反应。`title` 在 disabled 按钮上多数浏览器不显示，用户以为坏了。
+
+## 必须遵守
+
+1. **操作因当前状态不可用时，优先保持可点并给出可见错误**（如 `setSubmitError`），不要只靠 `disabled` + `title`。
+2. `disabled` 仅用于真正忙/未就绪（提交中、无权限、表单未填完等），不要用来「静默拒绝」用户意图。
+3. 若必须灰掉，同时提供始终可见的说明文案，不能只靠 hover tooltip。

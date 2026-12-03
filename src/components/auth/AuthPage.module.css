@@ -1,0 +1,20 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  color: #172033;
+  background:
+    linear-gradient(rgba(23, 32, 51, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 32, 51, 0.015) 1px, transparent 1px),
+    #f7f9fc;
+  background-size: 32px 32px;
+}
+.card { width: min(100%, 420px); padding: 42px; border: 0; border-radius: 28px; text-align: center; background: rgba(255,255,255,.94); box-shadow: none; }
+.brandMark { position: relative; width: 42px; height: 42px; margin: 0 auto 18px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #dbe9ff, 0 10px 22px rgba(66,133,244,.18); }
+.brandMark span { position: absolute; width: 9px; height: 24px; border-radius: 99px; transform: rotate(32deg); }
+.brandMark span:nth-child(1) { top: 9px; left: 8px; background: #4285f4; }.brandMark span:nth-child(2) { top: 12px; left: 15px; background: #34a853; }.brandMark span:nth-child(3) { top: 8px; left: 22px; background: #fbbc04; }.brandMark span:nth-child(4) { top: 15px; left: 28px; height: 16px; background: #ea4335; }
+.eyebrow { margin: 0 0 8px; color: #185abc; font-size: 14px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }.card h1 { margin: 0; color: #1c3155; font-size: 30px; letter-spacing: -.04em; }.description { margin: 12px 0 28px; color: #64748b; line-height: 1.6; }.providers { display: grid; gap: 12px; }
+.providerButton { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 48px; border: 1px solid #d7e1ef; border-radius: 12px; color: #253858; font: inherit; font-weight: 700; background: #fff; cursor: pointer; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }.providerButton:hover:not(:disabled) { border-color: #8eb7f6; box-shadow: 0 6px 18px rgba(66,133,244,.14); transform: translateY(-1px); }.providerButton:disabled { cursor: not-allowed; opacity: .65; }.providerMark { width: 20px; height: 20px; }.message { margin: 18px 0 0; color: #b42318; font-size: 14px; line-height: 1.45; }.hint { margin: 14px 0 0; color: #a15c00; font-size: 13px; line-height: 1.45; }.privacy { margin: 26px 0 0; color: #8996a9; font-size: 12px; line-height: 1.5; }
+.loading { width: 30px; height: 30px; margin: 20px auto; border: 3px solid #dce9ff; border-top-color: #4285f4; border-radius: 50%; animation: spin .8s linear infinite; }@keyframes spin { to { transform: rotate(360deg); } }@media (max-width: 480px) { .card { padding: 32px 24px; } }
+.backButton { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; border: 0; padding: 4px 0; color: #64748b; font-size: 12px; background: transparent; }.backButton:hover { color: #185abc; }

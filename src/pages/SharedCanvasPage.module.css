@@ -1,0 +1,191 @@
+/* Unlock the app-wide body min-width while the share viewer is mounted. */
+:global(html.share-view),
+:global(html.share-view body) {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+:global(html.share-view #root) {
+  width: 100%;
+  height: 100%;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at top, rgba(66, 133, 244, 0.08), transparent 50%),
+    var(--surface-muted, #f5f7fb);
+  color: var(--ink);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  overflow: auto;
+  padding: 12px;
+}
+
+.scaleFrame {
+  position: relative;
+  flex-shrink: 0;
+  margin: auto;
+}
+
+.artboard {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(30, 45, 70, 0.12);
+}
+
+.artboardContent {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.artboardPaper,
+.artboardBackground {
+  position: absolute;
+  inset: 0;
+}
+
+.artboardPaper {
+  background: #fff;
+}
+
+.artboardBackgroundImage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.artboardBackgroundTint,
+.artboardBackgroundVignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pager {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  transform: translateX(-50%);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.pager > button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+}
+
+.pager > button:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.pager > button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pageLabel {
+  min-width: 4.5em;
+  color: var(--muted);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+.zoomControls {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.zoomControls > button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+}
+
+.zoomControls > button:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.zoomControls > button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pager,
+.zoomControls {
+  transition: opacity 180ms ease;
+}
+
+.chromeHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.centerMessage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.centerMessage h1 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.5rem;
+}
+
+.centerMessage p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 28rem;
+  line-height: 1.5;
+}

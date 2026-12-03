@@ -1,0 +1,22 @@
+---
+description: 改画布 schema 时同步更新 canvasDraftReference.ts
+globs: src/lib/canvasModel.ts,src/lib/canvasElementSchema.ts,src/lib/chartTypes.ts,src/lib/chartSettings.ts,src/lib/chartPatterns.ts,src/lib/generation/canvasDraftSchema.ts,src/lib/generation/canvasDraftReference.ts
+alwaysApply: false
+---
+
+# 画布 Spec 与 schema 同步
+
+`src/lib/generation/canvasDraftReference.ts` 是画布字段的**唯一叙述源**，整篇进 Compose 视觉重建的 system prompt（`canvasDraftPrompts.ts`）。它是运行时提示词素材（TS 字符串导出），不是 `docs/` 里给人读的文档。
+
+JSON Schema 只给名字和枚举，给不了「哪个 chartType 要什么数据」「colorMap 怎么写」「怎么从蓝图换算坐标」。
+
+## 必须遵守
+
+1. 改了下列任一处的**对外字段 / 枚举 / 数据形态**，同一 PR 更新该字符串：
+   - `canvasModel.ts` / `canvasElementSchema.ts`
+   - `chartTypes.ts` / `chartSettings.ts` / `chartPatterns.ts`
+   - `canvasDraftSchema.ts`（draft 外壳、assets 字段）
+2. 文档只写运行时真实存在的字段，以及模型实际会算错的约束（等长、路径写法、框换算）。不要塞管线流程、完整示例文档、质量门槛。
+3. 新增 `shapeKind` / `ChartKind` / `ChartSettings` 键 / `ColorRole` 时，对应列表一起加；删了就去掉。
+4. 改完跑 `canvasDraftPrompts.test.ts`，确认提示词仍含关键字段名，且长度断言没被撑破。
+5. **不要**把这份文件挪回 `docs/`，也不要用 `.md?raw`——Workflow/Nitro 的 esbuild 没有 markdown loader。

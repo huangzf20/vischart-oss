@@ -1,0 +1,32 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, var(--blue), white 78%);
+  border-radius: 999px;
+  color: var(--blue);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--blue) 8%, var(--surface));
+  cursor: pointer;
+}
+
+.compact {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.empty {
+  border-color: #f3c2c2;
+  color: #b3261e;
+  background: #fdf2f2;
+}
+
+.badge:hover { border-color: var(--blue); }
+.badge:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }

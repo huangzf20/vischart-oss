@@ -1,0 +1,15 @@
+---
+description: generation-artifacts 桶的 MIME 必须覆盖实际上传
+alwaysApply: true
+---
+
+# generation-artifacts MIME
+
+## 已犯错误（2026-08-26）
+
+建桶时只允许 `application/json` + `image/png`。gpt-image-2 蓝图常返回 `image/jpeg`，上传直接被 Storage 拒掉。
+
+## 必须遵守
+
+1. 这个桶会存 JSON 和模型原样图片，至少覆盖 `application/json`、`image/png`、`image/jpeg`、`image/webp`、`image/svg+xml`。
+2. 已执行的建桶 migration 不可改写；补 MIME 只能新增更高版本 migration。

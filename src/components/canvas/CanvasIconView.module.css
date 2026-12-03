@@ -1,0 +1,16 @@
+.root {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.root svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover svg {
+  object-fit: cover;
+}

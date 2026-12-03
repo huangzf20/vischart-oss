@@ -1,0 +1,17 @@
+---
+description: Compose plan 没上传数据时必须编示意数字，不能写成 no data
+globs: src/lib/generation/prompts.ts,src/lib/generation/canvasDraftPrompts.ts,src/lib/generation/runPipeline.ts
+alwaysApply: false
+---
+
+# Compose plan：没数据也要出数字
+
+## 已犯错误（2026-08-26）
+
+用户只输入「分析海豚的数量」、不传文件。`runPipeline` 已约定这种页是 **illustrative sample data**（会给 warning），但 plan 提示只写了「有真数据就别编」。GPT 把整页写成 “No data / Not provided / cannot be calculated”，后面 blueprint / reconstruct 原样画出来。
+
+## 必须遵守
+
+1. `dataMode === 'illustrative'`（无 dataset、无 text artifact）时，plan **必须编**合理示意数字（标量 + 至少一个 2D/3D series）。
+2. 禁止把「没上传 / 无法计算 / 先建 baseline」写成页面文案。那是产品 warning，不是内容。
+3. `dataMode === 'uploaded'` 才禁止编造。下游 reconstruct 只信 `page.data`，不要再改成 no data。

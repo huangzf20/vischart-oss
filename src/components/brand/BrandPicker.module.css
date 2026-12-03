@@ -1,0 +1,228 @@
+.composerRoot {
+  position: relative;
+}
+
+.panelRoot {
+  position: relative;
+  display: block;
+}
+
+.composerTrigger,
+.panelTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #dde5f0;
+  color: #3a4557;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.composerTrigger {
+  height: var(--control-lg);
+  max-width: 260px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-body);
+}
+
+.panelTrigger {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border-color: #dfe3ef;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.composerTrigger:hover,
+.panelTrigger:hover {
+  border-color: #c7d4e6;
+}
+
+.composerTrigger:disabled,
+.panelTrigger:disabled {
+  color: #a3abbb;
+  background: #f7f8fb;
+  cursor: not-allowed;
+}
+
+.triggerOpen {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.triggerIcon {
+  flex-shrink: 0;
+  color: #7a8698;
+}
+
+.triggerChevron {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: #96a1b3;
+}
+
+.triggerLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile,
+.tileEmpty {
+  display: flex;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(24, 39, 75, 0.08);
+}
+
+.tile > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.tileEmpty {
+  border: 1px dashed #ccd4e2;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f4f6fb,
+    #f4f6fb 3px,
+    #e8ecf5 3px,
+    #e8ecf5 6px
+  );
+}
+
+.popover {
+  position: fixed;
+  z-index: 1200;
+  display: flex;
+  width: 292px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dfe3ef;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(24, 39, 75, 0.12);
+}
+
+.tabs {
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+  padding: 10px 14px 0;
+  border-bottom: 1px solid #ececf5;
+}
+
+.tab {
+  position: relative;
+  padding: 0 0 8px;
+  border: 0;
+  color: #8b8fa5;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: #596277;
+}
+
+.tabActive {
+  color: var(--ink);
+}
+
+.tabActive::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--blue);
+}
+
+.list {
+  display: grid;
+  max-height: 296px;
+  gap: 2px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.item:hover {
+  background: #f2f5fb;
+}
+
+.itemActive {
+  background: #eaf2ff;
+}
+
+.itemText {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+}
+
+.itemName {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemActive .itemName {
+  color: #185abc;
+}
+
+.itemMeta {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemCheck {
+  flex-shrink: 0;
+  color: #185abc;
+}
+
+.empty {
+  margin: 0;
+  padding: 22px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}

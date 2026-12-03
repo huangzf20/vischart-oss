@@ -1,0 +1,94 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: rgba(15, 20, 32, 0.52);
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 48px));
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: 0 40px 90px rgba(10, 14, 26, 0.32);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 14px 22px;
+  border-bottom: 1px solid #ececf5;
+}
+
+.header > h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  padding: 18px 22px;
+}
+
+.message {
+  margin: 0;
+  color: #3f4656;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: 12px 22px;
+  border-top: 1px solid #ececf5;
+}
+
+.footer > button {
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel {
+  color: #3f4656;
+  background: var(--surface-muted);
+}
+
+.cancel:hover {
+  background: #eef0f6;
+}
+
+.confirm {
+  color: #fff;
+  background: #185abc;
+}
+
+.confirm:hover {
+  background: #134a9a;
+}
+
+.danger {
+  color: #fff;
+  background: #b3261e;
+}
+
+.danger:hover {
+  background: #921f19;
+}

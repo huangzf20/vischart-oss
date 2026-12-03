@@ -1,0 +1,250 @@
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: min(360px, calc(100vw - 32px));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.header h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--font-body);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.close {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-xs);
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  background: transparent;
+}
+
+.close:hover {
+  color: var(--ink);
+  background: var(--surface-muted);
+}
+
+.body {
+  padding: var(--space-4);
+}
+
+.fieldLabel {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.selectRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.selectRowFull {
+  grid-template-columns: 1fr;
+}
+
+.selectWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  height: var(--control-xs);
+  border: 0;
+  border-radius: var(--radius-xs);
+  padding: 0 var(--space-3);
+  color: var(--ink);
+  font-size: var(--font-sm);
+  background: var(--surface-muted);
+}
+
+.select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select svg:last-child {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.selectDisabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.transparentRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-xs);
+  padding: 0 var(--space-1);
+  color: var(--ink);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.transparentRow input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 4px;
+  accent-color: var(--blue);
+}
+
+.optionMenu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 2;
+  min-width: 100%;
+  width: max(100%, 220px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(56, 78, 112, 0.12);
+}
+
+.optionMenu > li > button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 30px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 var(--space-2);
+  color: var(--ink);
+  font-size: var(--font-sm);
+  text-align: left;
+  background: transparent;
+}
+
+.optionMenu > li > button:hover,
+.optionActive {
+  color: var(--blue);
+  background: #eaf2ff;
+}
+
+.pptHint {
+  margin: 0 0 var(--space-4);
+  color: var(--muted);
+  font-size: var(--font-xs);
+  line-height: 1.45;
+}
+
+.qualityRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.qualityRow > button {
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  color: var(--muted);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  background: var(--surface-muted);
+}
+
+.qualityActive {
+  color: #fff !important;
+  background: var(--blue) !important;
+}
+
+.watermarkRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  color: var(--ink);
+  font-size: var(--font-sm);
+}
+
+.watermarkRow span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.watermarkRow small {
+  display: grid;
+  width: 14px;
+  height: 12px;
+  place-items: center;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #24c6dc, var(--blue));
+  clip-path: polygon(50% 100%, 0 15%, 12% 0, 88% 0, 100% 15%);
+}
+
+.watermarkRow input {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  accent-color: var(--blue);
+}
+
+.confirm {
+  width: calc(100% - var(--space-4) * 2);
+  height: var(--control-sm);
+  margin: 0 var(--space-4) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-xs);
+  color: #fff;
+  font-size: var(--font-body);
+  font-weight: 700;
+  background: var(--blue);
+}
+
+.confirm:hover {
+  filter: brightness(1.05);
+}
+
+.confirm:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}

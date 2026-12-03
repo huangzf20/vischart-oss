@@ -1,0 +1,185 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) auto minmax(44px, 1fr);
+  align-items: center;
+  height: 54px;
+  padding: 0 26px;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  background: rgba(247, 249, 252, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.brand:hover {
+  opacity: 0.82;
+}
+
+.brandMark {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+  width: 30px;
+  height: 15px;
+}
+
+.brandMark span {
+  width: 5px;
+}
+
+.brandMark span:nth-child(1) {
+  height: 55%;
+  background: var(--red);
+}
+
+.brandMark span:nth-child(2) {
+  height: 100%;
+  background: var(--green);
+}
+
+.brandMark span:nth-child(3) {
+  height: 65%;
+  background: var(--yellow);
+}
+
+.brandMark span:nth-child(4) {
+  height: 80%;
+  background: var(--blue);
+}
+
+.brandText {
+  display: inline-flex;
+  align-items: baseline;
+  min-width: 0;
+  gap: 8px;
+}
+
+.brandText strong {
+  flex-shrink: 0;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.brandChart {
+  color: #000;
+}
+
+.brandText small {
+  overflow: hidden;
+  color: #7590be;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.navLink {
+  height: 32px;
+  border: 0;
+  padding: 0;
+  color: #000;
+  font-size: 15px;
+  font-weight: 600;
+  background: transparent;
+  transition: color 0.15s ease;
+}
+
+.navLink:hover {
+  color: var(--blue);
+}
+
+.navLink.active {
+  color: var(--blue);
+}
+
+.navChartsWrap {
+  position: relative;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: end;
+}
+
+.signInTrigger {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px dashed #9eb2d1;
+  border-radius: 50%;
+  color: #61708b;
+  background: rgba(255, 255, 255, 0.76);
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.signInTrigger:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: #fff;
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    height: 58px;
+    padding: 0 14px;
+  }
+
+  .brandText {
+    display: none;
+  }
+
+  .brandMark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav {
+    justify-self: center;
+    gap: clamp(12px, 4vw, 20px);
+  }
+
+  .navLink {
+    font-size: 13px;
+  }
+
+  .account {
+    gap: 6px;
+  }
+}

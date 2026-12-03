@@ -1,0 +1,52 @@
+{
+  "name": "chart",
+  "version": "1.0.0",
+  "description": "AI data poster and data PPT frontend prototype.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && npm run prerender:home",
+    "build:maps": "node scripts/build-maps.mjs",
+    "prerender:home": "node scripts/prerender-home.mjs",
+    "sync:openmoji": "node scripts/sync-openmoji.mjs",
+    "dev:vercel": "vercel dev",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-only",
+  "homepage": "https://vischart.com/",
+  "dependencies": {
+    "@iconify/utils": "^3.1.7",
+    "@supabase/ssr": "^0.12.4",
+    "@supabase/supabase-js": "^2.112.1",
+    "@waffo/pancake-ts": "0.28.0",
+    "ai": "^6.0.3",
+    "echarts": "^6.1.0",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^1.22.0",
+    "mammoth": "^1.12.0",
+    "nitro": "^3.0.260610-beta",
+    "papaparse": "^5.5.3",
+    "pptxgenjs": "^4.0.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "sharp": "^0.35.3",
+    "workflow": "^4.8.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/papaparse": "^5.3.16",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "@workflow/vitest": "^4.0.12",
+    "happy-dom": "^20.10.6",
+    "typescript": "^6.0.3",
+    "vercel": "^54.17.3",
+    "vite": "^8.1.0",
+    "vitest": "^3.2.4"
+  }
+}

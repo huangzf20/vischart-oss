@@ -1,0 +1,109 @@
+.root {
+  --handle-scale: 1;
+}
+
+.handle {
+  position: absolute;
+  z-index: 2;
+  pointer-events: auto;
+  touch-action: none;
+  box-sizing: border-box;
+}
+.nw,
+.ne,
+.se,
+.sw {
+  width: calc(12px * var(--handle-scale));
+  height: calc(12px * var(--handle-scale));
+  border: calc(2px * var(--handle-scale)) solid var(--blue);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 calc(1px * var(--handle-scale)) calc(4px * var(--handle-scale))
+    rgba(43, 47, 73, 0.18);
+  transform: translate(-50%, -50%);
+}
+.n,
+.s {
+  width: calc(20px * var(--handle-scale));
+  height: calc(8px * var(--handle-scale));
+  border-radius: 999px;
+  background: #fff;
+  border: calc(1px * var(--handle-scale)) solid rgba(66, 133, 244, 0.35);
+  box-shadow: 0 calc(1px * var(--handle-scale)) calc(4px * var(--handle-scale))
+    rgba(43, 47, 73, 0.12);
+  transform: translate(-50%, -50%);
+}
+.e,
+.w {
+  width: calc(8px * var(--handle-scale));
+  height: calc(20px * var(--handle-scale));
+  border-radius: 999px;
+  background: #fff;
+  border: calc(1px * var(--handle-scale)) solid rgba(66, 133, 244, 0.35);
+  box-shadow: 0 calc(1px * var(--handle-scale)) calc(4px * var(--handle-scale))
+    rgba(43, 47, 73, 0.12);
+  transform: translate(-50%, -50%);
+}
+.n {
+  top: 0;
+  left: 50%;
+}
+.s {
+  top: 100%;
+  left: 50%;
+}
+.e {
+  top: 50%;
+  left: 100%;
+}
+.w {
+  top: 50%;
+  left: 0;
+}
+.nw {
+  top: 0;
+  left: 0;
+}
+.ne {
+  top: 0;
+  left: 100%;
+}
+.se {
+  top: 100%;
+  left: 100%;
+}
+.sw {
+  top: 100%;
+  left: 0;
+}
+.rotateConnector {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(1px * var(--handle-scale));
+  height: calc(24px * var(--handle-scale));
+  background: var(--blue);
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  z-index: 2;
+}
+.rotateHandle {
+  position: absolute;
+  top: calc(-24px * var(--handle-scale));
+  left: 50%;
+  width: calc(14px * var(--handle-scale));
+  height: calc(14px * var(--handle-scale));
+  border: calc(2px * var(--handle-scale)) solid var(--blue);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 calc(1px * var(--handle-scale)) calc(4px * var(--handle-scale))
+    rgba(43, 47, 73, 0.18);
+  transform: translate(-50%, -100%);
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  z-index: 2;
+}
+.rotateHandle:active {
+  cursor: grabbing;
+}

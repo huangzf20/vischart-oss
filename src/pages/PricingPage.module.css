@@ -1,0 +1,142 @@
+:global(body:has([data-pricing-page])) {
+  min-width: 320px;
+  background: #f7f9fc;
+}
+
+.page {
+  min-height: 100vh;
+  color: #172033;
+  background: #f7f9fc;
+  font-family: "Avenir Next", "Manrope", "Segoe UI", sans-serif;
+}
+
+.inner {
+  width: min(760px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 56px) 0 52px;
+}
+
+.header a,
+.footer a {
+  color: #2549c6;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+
+.header h1 {
+  margin: 22px 0 10px;
+  font-size: clamp(34px, 6vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.header p {
+  max-width: 53ch;
+  margin: 0;
+  color: #495772;
+  line-height: 1.6;
+}
+
+.inner section {
+  margin-top: 36px;
+}
+
+.inner h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+
+.packs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border: 1px solid #cfd8e8;
+  border-top: 3px solid #3157f6;
+  border-radius: 10px;
+  list-style: none;
+  background: #fff;
+}
+
+.packs li {
+  padding: 16px 20px;
+}
+
+.packs li + li {
+  border-inline-start: 1px solid #dce4f0;
+}
+
+.packs h3,
+.packs p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.packs .price {
+  margin: 4px 0;
+  font-size: clamp(25px, 5vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.note,
+.example {
+  margin: 10px 0 0;
+  color: #495772;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.example {
+  margin: 0 0 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  padding: 10px 0;
+  border-bottom: 1px solid #dce4f0;
+  text-align: left;
+}
+
+.table th[scope="row"] {
+  padding-right: 16px;
+  font-weight: 500;
+}
+
+.table td,
+.table thead th:last-child {
+  text-align: right;
+}
+
+.table td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 34px;
+  font-size: 14px;
+}
+
+@media (max-width: 470px) {
+  .packs li {
+    padding: 11px 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .packs .price {
+    font-size: 22px;
+  }
+}

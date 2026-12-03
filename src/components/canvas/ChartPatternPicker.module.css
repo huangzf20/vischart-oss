@@ -1,0 +1,98 @@
+.trigger {
+  display: grid;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  border: 1px solid #dfe3ef;
+  border-radius: var(--radius-sm);
+  appearance: none;
+  place-items: stretch;
+  background: #fff;
+  cursor: pointer;
+}
+
+.trigger:hover {
+  border-color: #c5cce0;
+}
+
+.triggerOpen {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.15);
+}
+
+.panel {
+  position: fixed;
+  z-index: 1200;
+  width: 232px;
+  padding: 10px;
+  border: 1px solid #dfe3ef;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(24, 39, 75, 0.12);
+}
+
+.title {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.option {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #dfe3ef;
+  border-radius: 8px;
+  appearance: none;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: #b8c2d9;
+}
+
+.optionActive {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.28);
+}
+
+.tile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #e5e7eb;
+}
+
+.tileSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.noneTile {
+  position: relative;
+}
+
+.noneTile::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.6px),
+    rgba(220, 38, 38, 0.72) calc(50% - 0.6px) calc(50% + 0.6px),
+    transparent calc(50% + 0.6px)
+  );
+  content: '';
+}

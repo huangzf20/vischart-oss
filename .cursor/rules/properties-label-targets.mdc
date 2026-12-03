@@ -1,0 +1,16 @@
+---
+description: Properties 改样式前先确认是分区标题还是字段标题
+alwaysApply: true
+---
+
+# Properties 标题别改错层
+
+## 已犯错误（2026-08-11）
+
+用户说「画布右边 properties 里的分组标题」，误改成 `Inspector.module.css` 的 `.section p`（Chart Settings / Style 这类分区大标题），实际要改的是 **Chart Settings 下面的字段标题**（Show legend、Show X axis），对应 `ChartSettingsFields.module.css` 的 `.field` / `.toggle`。
+
+## 必须遵守
+
+1. Properties 里有两层标题：分区大标题（`.section > p`）≠ 字段标题（`ChartSettingsFields` 的 label / toggle）。
+2. 用户举例「Show legend / Show X axis」时，改 `ChartSettingsFields.module.css`，不要动 `Inspector.module.css` 的 section 标题。
+3. 顶层字段用 `.field` / `.toggle`；开关下面的子字段用 `.fieldMuted`，意图是灰显，默认别跟着一起加重色。

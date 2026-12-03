@@ -1,0 +1,33 @@
+# Keep in sync with heavy local-only / build artifacts.
+# Incomplete ignore lists cause macOS `vercel dev` to open too many
+# watch FDs and fail API handler spawn with: Error: spawn EBADF
+node_modules
+dist
+tmp
+.codegraph
+.superpowers
+.cursor
+.git
+.DS_Store
+*.tsbuildinfo
+.env*
+.vercel
+
+# Build output and caches. Vercel rebuilds these from source, so uploading a
+# local copy only risks shipping a stale one.
+.output
+.swc
+
+# Local `workflow` dev run store. Tracked in git, but it is developer state and
+# nothing reads it at build or request time.
+.workflow-data
+
+# Not referenced by the build or any request path: migrations are applied by
+# hand in the Supabase SQL editor, and docs are never loaded at runtime.
+supabase
+docs
+
+# Tests never run on Vercel, and no shipped module imports a spec file.
+tests
+*.test.ts
+*.test.tsx

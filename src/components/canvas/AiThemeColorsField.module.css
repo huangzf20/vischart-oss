@@ -1,0 +1,73 @@
+.row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 3px;
+  min-height: 32px;
+  min-width: 0;
+}
+
+.chipWrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+}
+
+/* Beat ColorPickerPopover .trigger / .trigger.compact sizing. */
+.chipWrap .chip {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 6px;
+}
+
+.remove {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  line-height: 0;
+  background: #4a5468;
+  appearance: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.remove > svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.chipWrap:hover .remove,
+.remove:focus-visible {
+  opacity: 1;
+}
+
+.row .addChip {
+  display: grid;
+  flex: 0 0 auto;
+  width: 24px !important;
+  height: 24px !important;
+  place-items: center;
+  padding: 0;
+  border: 1px dashed #cbd3e4;
+  border-radius: 6px;
+  color: #98a2b3;
+  background: #fff;
+  box-shadow: none;
+}
+
+.row .addChip:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+}

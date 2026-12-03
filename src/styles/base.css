@@ -1,0 +1,95 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1180px;
+  min-height: 100vh;
+  overflow-x: auto;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 720px;
+  margin-bottom: 0;
+  color: var(--ink);
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 0.96;
+  letter-spacing: -0.07em;
+}
+
+/* Shared flex layouts for global class components */
+.section-header,
+.section-header > div,
+.project-meta,
+.editor-toolbar,
+.property-row {
+  display: flex;
+  align-items: center;
+}
+
+.editor-toolbar {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+/* Shared control primitives */
+.btn-icon {
+  display: inline-grid;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: #8b8fa5;
+  background: transparent;
+}
+
+.btn-icon:disabled {
+  color: var(--disabled);
+  cursor: not-allowed;
+}
+
+.btn-icon-accent {
+  width: var(--control-md);
+  height: var(--control-md);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-sm);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-body);
+  font-weight: 750;
+}
+
+.btn-pill {
+  border: 1px solid #dfe6f0;
+  border-radius: var(--radius-pill);
+  padding: 9px 13px;
+  color: #4b596b;
+  background: rgba(255, 255, 255, 0.76);
+}

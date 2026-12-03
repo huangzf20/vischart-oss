@@ -1,0 +1,23 @@
+---
+description: 新 UI 必须复用现有交互与视觉语言，不要另起页面或用原生 select
+alwaysApply: true
+---
+
+# 新 UI 先复用现有语言，别自创
+
+## 已犯错误（2026-08-07，Brand）
+
+做 Brand 功能时：
+
+1. 给管理功能新建了 `/brand` 独立页面 + 顶栏入口，但这个能力属于画布编辑上下文，应该放进 `LeftToolPanel`。
+2. Brand 选择器直接用原生 `<select>` + `<optgroup>`，和 Compose 工具条上其它控件（`OptionDropdown`、`ArtboardPresetCascader`）完全两套外观。
+3. Compose 的选择器和画布面板各写各的样式，互相不统一。
+
+结果被判定「既不统一又很丑」，整块 UI 返工。
+
+## 必须遵守
+
+1. **动手前先找同类组件**：Compose 工具条 chip 看 `ComposerControls.module.css` 的 `.trigger`；浮层看 `ArtboardPresetCascader.module.css` 的 `.panel`；tab 看 `LeftToolPanel.module.css` 的 `.tabs / .tab / .tabActive`。照抄 token 与尺寸，不要重新发明。
+2. **禁止用原生 `<select>` 做产品级选择器**。要 portal 浮层 + 触发器按钮，定位统一走 `src/lib/anchoredPopover.ts`。
+3. **同一个选择器在多处出现时只写一个组件**，用 `variant` 区分尺寸/容器，不要复制两份。
+4. **属于编辑器上下文的能力放面板，不新建路由**。新增顶层页面前先问用户。

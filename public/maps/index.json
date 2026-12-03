@@ -1,0 +1,1199 @@
+{
+  "countries": [
+    {
+      "code": "AD",
+      "name": "AD",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AF",
+      "name": "Afghanistan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AG",
+      "name": "AG",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AI",
+      "name": "AI",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AL",
+      "name": "Albania",
+      "hasAdmin1": true
+    },
+    {
+      "code": "DZ",
+      "name": "Algeria",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AO",
+      "name": "Angola",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AQ",
+      "name": "AQ",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AM",
+      "name": "Armenia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AS",
+      "name": "AS",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AW",
+      "name": "AW",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AX",
+      "name": "AX",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BB",
+      "name": "BB",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BY",
+      "name": "Belarus",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BZ",
+      "name": "Belize",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BJ",
+      "name": "Benin",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BH",
+      "name": "BH",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BT",
+      "name": "Bhutan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BL",
+      "name": "BL",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BM",
+      "name": "BM",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BA",
+      "name": "Bosnia and Herzegovina",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BW",
+      "name": "Botswana",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BN",
+      "name": "Brunei",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BG",
+      "name": "Bulgaria",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BF",
+      "name": "Burkina Faso",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BI",
+      "name": "Burundi",
+      "hasAdmin1": true
+    },
+    {
+      "code": "KH",
+      "name": "Cambodia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CM",
+      "name": "Cameroon",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CF",
+      "name": "Central African Republic",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TD",
+      "name": "Chad",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CK",
+      "name": "CK",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CR",
+      "name": "Costa Rica",
+      "hasAdmin1": true
+    },
+    {
+      "code": "HR",
+      "name": "Croatia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CU",
+      "name": "Cuba",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CV",
+      "name": "CV",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CW",
+      "name": "CW",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CY",
+      "name": "Cyprus",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CZ",
+      "name": "Czech Republic",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CD",
+      "name": "Democratic Republic of the Congo",
+      "hasAdmin1": true
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "hasAdmin1": true
+    },
+    {
+      "code": "DJ",
+      "name": "Djibouti",
+      "hasAdmin1": true
+    },
+    {
+      "code": "DM",
+      "name": "DM",
+      "hasAdmin1": true
+    },
+    {
+      "code": "DO",
+      "name": "Dominican Republic",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TL",
+      "name": "East Timor",
+      "hasAdmin1": true
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "hasAdmin1": true
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GQ",
+      "name": "Equatorial Guinea",
+      "hasAdmin1": true
+    },
+    {
+      "code": "ER",
+      "name": "Eritrea",
+      "hasAdmin1": true
+    },
+    {
+      "code": "EE",
+      "name": "Estonia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SZ",
+      "name": "Eswatini",
+      "hasAdmin1": true
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "FK",
+      "name": "Falkland Islands",
+      "hasAdmin1": true
+    },
+    {
+      "code": "FJ",
+      "name": "Fiji",
+      "hasAdmin1": true
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
+      "hasAdmin1": true
+    },
+    {
+      "code": "FM",
+      "name": "FM",
+      "hasAdmin1": true
+    },
+    {
+      "code": "FO",
+      "name": "FO",
+      "hasAdmin1": true
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TF",
+      "name": "French Southern and Antarctic Lands",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GA",
+      "name": "Gabon",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GD",
+      "name": "GD",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GG",
+      "name": "GG",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GI",
+      "name": "GI",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GR",
+      "name": "Greece",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GL",
+      "name": "Greenland",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GS",
+      "name": "GS",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GU",
+      "name": "GU",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GN",
+      "name": "Guinea",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GW",
+      "name": "Guinea-Bissau",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GY",
+      "name": "Guyana",
+      "hasAdmin1": true
+    },
+    {
+      "code": "HT",
+      "name": "Haiti",
+      "hasAdmin1": true
+    },
+    {
+      "code": "HK",
+      "name": "HK",
+      "hasAdmin1": true
+    },
+    {
+      "code": "HM",
+      "name": "HM",
+      "hasAdmin1": true
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "hasAdmin1": true
+    },
+    {
+      "code": "HU",
+      "name": "Hungary",
+      "hasAdmin1": true
+    },
+    {
+      "code": "IS",
+      "name": "Iceland",
+      "hasAdmin1": true
+    },
+    {
+      "code": "IM",
+      "name": "IM",
+      "hasAdmin1": true
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "hasAdmin1": true
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "IO",
+      "name": "IO",
+      "hasAdmin1": true
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "hasAdmin1": true
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "hasAdmin1": true
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "hasAdmin1": true
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "hasAdmin1": true
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CI",
+      "name": "Ivory Coast",
+      "hasAdmin1": true
+    },
+    {
+      "code": "JM",
+      "name": "Jamaica",
+      "hasAdmin1": true
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "JE",
+      "name": "JE",
+      "hasAdmin1": true
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "hasAdmin1": true
+    },
+    {
+      "code": "KI",
+      "name": "KI",
+      "hasAdmin1": true
+    },
+    {
+      "code": "KM",
+      "name": "KM",
+      "hasAdmin1": true
+    },
+    {
+      "code": "KN",
+      "name": "KN",
+      "hasAdmin1": true
+    },
+    {
+      "code": "XK",
+      "name": "Kosovo",
+      "hasAdmin1": true
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "hasAdmin1": true
+    },
+    {
+      "code": "KY",
+      "name": "KY",
+      "hasAdmin1": true
+    },
+    {
+      "code": "KG",
+      "name": "Kyrgyzstan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "LA",
+      "name": "Laos",
+      "hasAdmin1": true
+    },
+    {
+      "code": "LV",
+      "name": "Latvia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "LC",
+      "name": "LC",
+      "hasAdmin1": true
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "hasAdmin1": true
+    },
+    {
+      "code": "LS",
+      "name": "Lesotho",
+      "hasAdmin1": true
+    },
+    {
+      "code": "LI",
+      "name": "LI",
+      "hasAdmin1": true
+    },
+    {
+      "code": "LR",
+      "name": "Liberia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "LY",
+      "name": "Libya",
+      "hasAdmin1": true
+    },
+    {
+      "code": "LT",
+      "name": "Lithuania",
+      "hasAdmin1": true
+    },
+    {
+      "code": "LU",
+      "name": "Luxembourg",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MG",
+      "name": "Madagascar",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MW",
+      "name": "Malawi",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "ML",
+      "name": "Mali",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MR",
+      "name": "Mauritania",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MC",
+      "name": "MC",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MF",
+      "name": "MF",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MH",
+      "name": "MH",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MO",
+      "name": "MO",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MD",
+      "name": "Moldova",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "ME",
+      "name": "Montenegro",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MZ",
+      "name": "Mozambique",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MP",
+      "name": "MP",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MS",
+      "name": "MS",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MT",
+      "name": "MT",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MU",
+      "name": "MU",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MV",
+      "name": "MV",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MM",
+      "name": "Myanmar",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NA",
+      "name": "Namibia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NC",
+      "name": "New Caledonia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NF",
+      "name": "NF",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NE",
+      "name": "Niger",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "hasAdmin1": true
+    },
+    {
+      "code": "KP",
+      "name": "North Korea",
+      "hasAdmin1": true
+    },
+    {
+      "code": "MK",
+      "name": "North Macedonia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NR",
+      "name": "NR",
+      "hasAdmin1": true
+    },
+    {
+      "code": "NU",
+      "name": "NU",
+      "hasAdmin1": true
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PS",
+      "name": "Palestine",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PA",
+      "name": "Panama",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PG",
+      "name": "Papua New Guinea",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PY",
+      "name": "Paraguay",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CN",
+      "name": "People's Republic of China",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PF",
+      "name": "PF",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PM",
+      "name": "PM",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PN",
+      "name": "PN",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PR",
+      "name": "Puerto Rico",
+      "hasAdmin1": true
+    },
+    {
+      "code": "PW",
+      "name": "PW",
+      "hasAdmin1": true
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CG",
+      "name": "Republic of the Congo",
+      "hasAdmin1": true
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "hasAdmin1": true
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "RW",
+      "name": "Rwanda",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SC",
+      "name": "SC",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "hasAdmin1": true
+    },
+    {
+      "code": "RS",
+      "name": "Serbia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SH",
+      "name": "SH",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SL",
+      "name": "Sierra Leone",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SK",
+      "name": "Slovakia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SI",
+      "name": "Slovenia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SM",
+      "name": "SM",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SB",
+      "name": "Solomon Islands",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SO",
+      "name": "Somalia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "hasAdmin1": true
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SS",
+      "name": "South Sudan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "hasAdmin1": true
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "hasAdmin1": true
+    },
+    {
+      "code": "ST",
+      "name": "ST",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SD",
+      "name": "Sudan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SR",
+      "name": "Suriname",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "hasAdmin1": true
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SX",
+      "name": "SX",
+      "hasAdmin1": true
+    },
+    {
+      "code": "SY",
+      "name": "Syria",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TJ",
+      "name": "Tajikistan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TC",
+      "name": "TC",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "hasAdmin1": true
+    },
+    {
+      "code": "BS",
+      "name": "The Bahamas",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GM",
+      "name": "The Gambia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TK",
+      "name": "TK",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TO",
+      "name": "TO",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TG",
+      "name": "Togo",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TT",
+      "name": "Trinidad and Tobago",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TN",
+      "name": "Tunisia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TM",
+      "name": "Turkmenistan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "TV",
+      "name": "TV",
+      "hasAdmin1": true
+    },
+    {
+      "code": "UG",
+      "name": "Uganda",
+      "hasAdmin1": true
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "hasAdmin1": true
+    },
+    {
+      "code": "UM",
+      "name": "UM",
+      "hasAdmin1": true
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "hasAdmin1": true
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "hasAdmin1": true
+    },
+    {
+      "code": "US",
+      "name": "United States of America",
+      "hasAdmin1": true
+    },
+    {
+      "code": "UY",
+      "name": "Uruguay",
+      "hasAdmin1": true
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "hasAdmin1": true
+    },
+    {
+      "code": "VA",
+      "name": "VA",
+      "hasAdmin1": true
+    },
+    {
+      "code": "VU",
+      "name": "Vanuatu",
+      "hasAdmin1": true
+    },
+    {
+      "code": "VC",
+      "name": "VC",
+      "hasAdmin1": true
+    },
+    {
+      "code": "VE",
+      "name": "Venezuela",
+      "hasAdmin1": true
+    },
+    {
+      "code": "VG",
+      "name": "VG",
+      "hasAdmin1": true
+    },
+    {
+      "code": "VI",
+      "name": "VI",
+      "hasAdmin1": true
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "hasAdmin1": true
+    },
+    {
+      "code": "EH",
+      "name": "Western Sahara",
+      "hasAdmin1": true
+    },
+    {
+      "code": "WF",
+      "name": "WF",
+      "hasAdmin1": true
+    },
+    {
+      "code": "WS",
+      "name": "WS",
+      "hasAdmin1": true
+    },
+    {
+      "code": "YE",
+      "name": "Yemen",
+      "hasAdmin1": true
+    },
+    {
+      "code": "ZM",
+      "name": "Zambia",
+      "hasAdmin1": true
+    },
+    {
+      "code": "ZW",
+      "name": "Zimbabwe",
+      "hasAdmin1": true
+    }
+  ]
+}

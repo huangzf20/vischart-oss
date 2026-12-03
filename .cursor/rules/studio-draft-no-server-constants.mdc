@@ -1,0 +1,18 @@
+---
+description: Studio draft schema must not require fields the server already stamps
+alwaysApply: true
+---
+
+# Studio 草稿不要让模型填服务端常量
+
+## 已犯错误（2026-08-24，模板生成 schema 失败）
+
+`LayoutTemplateDraftSchema` 要求 `version: z.literal(1)`。模型产出了一份完整可用的稿（背景、漩涡图、饼图、标题都在），只漏了 `version`，`generateObject` 整次失败，用户看到 Template generation failed。
+
+`version` 编译时本来就会写成 `1`，和 `id` / `artboard` / `projectType` / `capabilities` 一样是服务端派生字段。
+
+## 必须遵守
+
+1. 草稿 schema 只收模型真正要设计的东西：`name`、`artboardPresetId`、`tags`、`components`。
+2. 常量或能从 components / preset 推出来的字段（`version`、`id`、`artboard`、`projectType`、`capabilities`、连续 `slot`）一律 compile 时写入，不要标 required。
+3. 模型漏一个字面量就整稿作废，说明这个字段不该出现在草稿里。

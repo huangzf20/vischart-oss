@@ -1,0 +1,16 @@
+---
+description: 首页预渲染只写静态 index.html，不要塞进 Nitro SPA 回退
+alwaysApply: true
+---
+
+# SPA 回退页不要塞首页预渲染
+
+## 已犯错误（2026-08-13，分享链接先闪首页）
+
+`prerender:home` 把带 `data-homepage` 的首页 HTML 写进了 Nitro renderer。`/s/:token` 没有静态文件，走 SPA fallback，浏览器先画出整页首页，JS 起来才换成 `SharedCanvasPage`。
+
+## 必须遵守
+
+1. 首页预渲染只写 static `index.html`（以及 `/terms`、`/privacy` 各自的静态页）。
+2. Nitro SPA fallback 保持空 `#root`（`patchNitroRenderer(rendererSource, shellHtml)`）。
+3. `main.tsx` 在非首页、非法律页上 `replaceChildren()`，避免旧 HTML 残留。

@@ -1,0 +1,16 @@
+---
+description: Compose 画布矢量（图标/插画）用 Recraft 4.1，不用 4.1 Pro
+alwaysApply: true
+---
+
+# Compose Recraft 用 4.1，不用 Pro
+
+## 已犯错误（2026-08-26）
+
+用户说「画布生成的图标改用 recraft/recraft-v4.1 而不是 pro」。当时只改了 `asset.kind === 'icon'` 的 Iconify 回退，插画仍写死 `recraft/recraft-v4.1-pro`。Compose 按页收 50 分，Pro Vector 单张约 $0.30，标准 4.1 Vector 约 $0.08。
+
+## 必须遵守
+
+1. `resolveCanvasAssets` 里 Recraft 生 SVG（icon 回退 + illustration）一律 `recraft/recraft-v4.1`（`AI_IMAGE_RECRAFT_STANDARD_MODEL`）。
+2. 不要给 Compose 插画单独走 Pro。Pro（~4MP）只留给用户在 AI Image / SVG tab 自己选。
+3. Recraft SVG 仍用同一 raster id + `style: 'vector_illustration'`，禁止 remap 到 `*-vector` Gateway id。
