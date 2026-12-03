@@ -3,7 +3,7 @@
  * Works with both local Nitro (`node-server`) and Vercel preset outputs.
  * Author: Mike
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
@@ -151,11 +151,9 @@ async function main() {
   });
 
   try {
-    const [{ renderHomeMarkup }, { renderLegalMarkup }, pricing, routes, meta, legalDocs] = await Promise.all([
+    const [{ renderHomeMarkup }, { renderLegalMarkup }, meta, legalDocs] = await Promise.all([
       vite.ssrLoadModule('/src/prerender/home.tsx'),
       vite.ssrLoadModule('/src/prerender/legal.tsx'),
-      vite.ssrLoadModule('/src/prerender/pricing.tsx'),
-      vite.ssrLoadModule('/src/lib/appRoutes.ts'),
       vite.ssrLoadModule('/src/lib/siteMeta.ts'),
       vite.ssrLoadModule('/src/lib/legalDocs.ts'),
     ]);
@@ -237,6 +235,8 @@ async function main() {
 
     for (const staticIndexPath of STATIC_INDEX_CANDIDATES) {
       mkdirSync(path.dirname(staticIndexPath), { recursive: true });
+      // Remove the retired pricing page from incremental builds.
+      rmSync(path.join(path.dirname(staticIndexPath), 'pricing/index.html'), { force: true });
       writeFileSync(staticIndexPath, html);
       console.log(`[prerender] Wrote ${path.relative(root, staticIndexPath)}`);
     }
@@ -246,22 +246,13 @@ async function main() {
     writeFileSync(nitroRendererPath, patchNitroRenderer(rendererSource, shellHtml));
     console.log(`[prerender] Patched ${path.relative(root, nitroRendererPath)}`);
 
-    const publicPages = [
-      ...[TERMS_DOCUMENT, PRIVACY_DOCUMENT].map((doc) => ({
-        route: doc.route,
-        title: legalDocumentTitle(doc.id),
-        description: doc.description,
-        markup: renderLegalMarkup(doc.id),
-        requiredMarkup: [SITE_SUPPORT_EMAIL, `data-legal-page="${doc.id}"`],
-      })),
-      {
-        route: routes.PRICING_ROUTE,
-        title: pricing.PRICING_TITLE,
-        description: pricing.PRICING_DESCRIPTION,
-        markup: pricing.renderPricingMarkup(),
-        requiredMarkup: ['data-pricing-page'],
-      },
-    ];
+    const publicPages = [TERMS_DOCUMENT, PRIVACY_DOCUMENT].map((doc) => ({
+      route: doc.route,
+      title: legalDocumentTitle(doc.id),
+      description: doc.description,
+      markup: renderLegalMarkup(doc.id),
+      requiredMarkup: [SITE_SUPPORT_EMAIL, `data-legal-page="${doc.id}"`],
+    }));
 
     for (const { route, title, description, markup, requiredMarkup } of publicPages) {
       const url = absoluteUrl(route);

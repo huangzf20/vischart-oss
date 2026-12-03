@@ -2,7 +2,7 @@
  * Loads built pages in headless Chrome and fails on CSP violations.
  * Run against `npx vite build` output served by `node .output/server/index.mjs`.
  *
- *   node scripts/check-csp.mjs http://localhost:3999 / /login /pricing
+ *   node scripts/check-csp.mjs http://localhost:3999 / /login /terms
  *
  * Author: Mike
  */

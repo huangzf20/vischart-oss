@@ -8,7 +8,6 @@ import { ChartsPage } from './pages/ChartsPage';
 import { CreatePage } from './pages/CreatePage';
 import { HomePage } from './pages/HomePage';
 import { LegalPage } from './pages/LegalPage';
-import { PricingPage } from './pages/PricingPage';
 import { ProjectWorkspace } from './pages/ProjectWorkspace';
 import { SharedCanvasPage } from './pages/SharedCanvasPage';
 import {
@@ -22,7 +21,6 @@ import {
   isChartsRoute,
   isCreateRoute,
   isLegalRoute,
-  isPricingRoute,
   isPrivacyRoute,
   isProjectsRoute,
   isProtectedRoute,
@@ -205,7 +203,7 @@ function AppRoutes() {
   };
 
   useEffect(() => {
-    if (isAuthLoading || !session || isLegalRoute(pathname) || isPricingRoute(pathname)) {
+    if (isAuthLoading || !session || isLegalRoute(pathname)) {
       return;
     }
 
@@ -253,10 +251,6 @@ function AppRoutes() {
   if (isPrivacyRoute(pathname)) {
     return <LegalPage id="privacy" />;
   }
-  if (isPricingRoute(pathname)) {
-    return <PricingPage />;
-  }
-
   if (isAuthLoading) {
     return <AuthPage pending message={authError} />;
   }

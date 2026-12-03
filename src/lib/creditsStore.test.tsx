@@ -6,7 +6,7 @@ import { clearCredits, refreshCredits, useCredits } from './creditsStore';
 
 vi.mock('./apiAuth', () => ({ authHeaders: async () => ({}) }));
 
-it('refreshes the confirmed balance after an older in-flight balance read', async () => {
+it('shares an in-flight credit balance read across callers', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const reads: Array<(response: Response) => void> = [];
   vi.stubGlobal('fetch', () => new Promise<Response>((resolve) => reads.push(resolve)));
@@ -16,13 +16,15 @@ it('refreshes the confirmed balance after an older in-flight balance read', asyn
   try {
     clearCredits();
     await act(async () => root.render(<Balance />));
-    const old = refreshCredits();
+    const first = refreshCredits();
     await vi.waitFor(() => expect(reads).toHaveLength(1));
-    const paid = refreshCredits({ fresh: true });
-    await act(async () => { reads[0](Response.json({ balance: 100 })); await old; });
-    await vi.waitFor(() => expect(reads).toHaveLength(2), { timeout: 200 });
-    await act(async () => { reads[1](Response.json({ balance: 1100 })); await paid; });
-    expect(container.textContent).toBe('1100');
+    const second = refreshCredits();
+    await act(async () => {
+      reads[0](Response.json({ balance: 100 }));
+      expect(await Promise.all([first, second])).toEqual([100, 100]);
+    });
+    expect(reads).toHaveLength(1);
+    expect(container.textContent).toBe('100');
   } finally {
     await act(async () => root.unmount());
     clearCredits();

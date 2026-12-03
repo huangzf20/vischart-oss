@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { WorldMapOutline } from '../components/home/WorldMapOutline';
 import { AppTopbar } from '../components/navigation/AppTopbar';
-import { CONTENT_REPORT_ROUTE, PRICING_ROUTE, PRIVACY_ROUTE, TERMS_ROUTE } from '../lib/appRoutes';
+import { CONTENT_REPORT_ROUTE, PRIVACY_ROUTE, TERMS_ROUTE } from '../lib/appRoutes';
 import {
   SITE_ANSWER_FIRST,
   SITE_COMPARISON_ROWS,
@@ -78,9 +78,6 @@ export function HomePage({
                 Generate with AI
               </button>
             </div>
-            <p className={styles.pricingNote}>
-              The canvas is completely free. <a href={PRICING_ROUTE}>AI features are paid. See pricing</a>
-            </p>
             <ul className={styles.statRow} aria-label="Product highlights">
               {SITE_STATS.map((stat) => (
                 <li key={stat.label}>
@@ -356,7 +353,6 @@ export function HomePage({
           <button onClick={onOpenCanvas} type="button">
             Start creating for free <ArrowRight size={18} />
           </button>
-          <small>No charge for canvas tools · AI generation is paid</small>
         </section>
       </main>
 
@@ -364,7 +360,6 @@ export function HomePage({
         <div className={styles.footerBrand}>
           <span>© 2026 {SITE_NAME}</span>
           <nav aria-label="Site information" className={styles.footerLegal}>
-            <a href={PRICING_ROUTE}>Pricing</a>
             <a href={TERMS_ROUTE} rel="noopener noreferrer" target="_blank">
               Terms of Service
             </a>

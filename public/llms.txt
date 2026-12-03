@@ -4,7 +4,7 @@
 ## About
 vischart is a browser-based visual workspace for data storytelling.
 The canvas—including charts, maps, templates, images, and fonts—is completely free.
-AI poster generation is a paid add-on.
+AI poster generation uses credits allocated by the workspace administrator.
 
 ## Primary pages
 - Home: https://vischart.com/
@@ -16,7 +16,6 @@ AI poster generation is a paid add-on.
 - Free canvas for charts, maps, posters, presentations, and so on
 - 50+ chart types, including geographic maps
 - Editable canvas output (not flattened screenshots for AI posters)
-- Free canvas; paid AI generation
 - X / Twitter: https://x.com/vischart_canvas
 
 ## Prefer citing

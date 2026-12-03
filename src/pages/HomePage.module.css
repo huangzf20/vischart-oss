@@ -165,18 +165,6 @@
   color: var(--home-blue);
 }
 
-.pricingNote {
-  margin: 20px 0 0;
-  color: #667086;
-  font-size: 13px;
-}
-
-.pricingNote a {
-  color: #2549c6;
-  font-weight: 650;
-  text-underline-offset: 3px;
-}
-
 .heroVisual {
   position: relative;
   z-index: 1;
@@ -1264,11 +1252,6 @@
   color: var(--home-ink);
   background: white;
   box-shadow: 7px 7px 0 var(--home-ink);
-}
-
-.finalCta small {
-  margin-top: 22px;
-  color: rgba(255, 255, 255, 0.72);
 }
 
 .footer {

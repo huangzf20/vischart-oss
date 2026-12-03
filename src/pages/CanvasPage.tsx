@@ -95,7 +95,7 @@ import {
 } from '../lib/imageInsertSize';
 import { ResizeHandles } from '../components/canvas/ResizeHandles';
 import type { CanvasHistory, DragState } from '../components/canvas/types';
-import { CreditPricingButton } from '../components/credits/CreditPricingButton';
+import { CreditsBadge } from '../components/credits/CreditsBadge';
 import {
   addBlankCanvasSlide,
   duplicateCanvasSlide,
@@ -2388,7 +2388,7 @@ function CanvasEditor({
         </div>
 
         <div className={styles.actions}>
-          <CreditPricingButton key={userId} compact signedIn />
+          <CreditsBadge compact />
           <div className={styles.downloadMenuAnchor} ref={shareMenuRef}>
             <button
               aria-expanded={isShareDialogOpen}

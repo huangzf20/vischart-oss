@@ -1,5 +1,4 @@
 import { Coins } from 'lucide-react';
-import type { Ref } from 'react';
 import { useCredits, type CreditCosts } from '../../lib/creditsStore';
 import { CREDIT_COST_LABELS, CREDIT_COST_ORDER } from './creditLabels';
 import styles from './CreditsBadge.module.css';
@@ -20,30 +19,22 @@ function buildTooltip(balance: number, costs: CreditCosts | null): string {
 
 type CreditsBadgeProps = {
   compact?: boolean;
-  onClick?: () => void;
-  buttonRef?: Ref<HTMLButtonElement>;
 };
 
-export function CreditsBadge({ compact = false, onClick, buttonRef }: CreditsBadgeProps) {
+export function CreditsBadge({ compact = false }: CreditsBadgeProps) {
   const { balance, costs } = useCredits();
-  const formatted = balance === null ? '…' : new Intl.NumberFormat('en-US').format(balance);
+  if (balance === null) return null;
 
-  const className = [styles.badge, compact ? styles.compact : '', balance !== null && balance <= 0 ? styles.empty : '']
+  const formatted = new Intl.NumberFormat('en-US').format(balance);
+
+  const className = [styles.badge, compact ? styles.compact : '', balance <= 0 ? styles.empty : '']
     .filter(Boolean)
     .join(' ');
 
   return (
-    <button
-      aria-label={balance === null ? 'Add credits. Loading balance' : `Add credits. Balance: ${formatted} credits`}
-      aria-haspopup="dialog"
-      className={className}
-      title={balance === null ? 'Add credits' : `Add credits · ${buildTooltip(balance, costs)}`}
-      onClick={onClick}
-      ref={buttonRef}
-      type="button"
-    >
+    <span className={className} role="status" title={buildTooltip(balance, costs)}>
       <Coins aria-hidden="true" size={compact ? 14 : 15} />
-      {formatted}
-    </button>
+      {formatted} credits
+    </span>
   );
 }

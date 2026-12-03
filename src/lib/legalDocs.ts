@@ -1,4 +1,4 @@
-import { CONTENT_REPORT_SECTION_ID, PRICING_ROUTE, PRIVACY_ROUTE, REFUND_SECTION_ID, TERMS_ROUTE } from './appRoutes';
+import { CONTENT_REPORT_SECTION_ID, PRIVACY_ROUTE, TERMS_ROUTE } from './appRoutes';
 import {
   SITE_GOVERNING_LAW,
   SITE_LEGAL_ADDRESS_EN,
@@ -37,12 +37,10 @@ const TERMS_URL = `${SITE_URL}${TERMS_ROUTE}`;
 const PRIVACY_URL = `${SITE_URL}${PRIVACY_ROUTE}`;
 const AI_PROCESSORS = 'Vercel AI Gateway or directly to model providers such as OpenAI, Google, Anthropic, Recraft, and QuiverAI';
 
-export const CREDIT_REFUND_SUMMARY = 'Request a full refund within 7 days of purchase if the entire credit pack is unused.';
-
 export const TERMS_DOCUMENT: LegalDocument = {
   id: 'terms',
   title: 'Terms of Service',
-  description: `Terms of Service for ${SITE_NAME}: accounts, credits, payments, refunds, AI features, and acceptable use.`,
+  description: `Terms of Service for ${SITE_NAME}: accounts, usage credits, AI features, and acceptable use.`,
   route: TERMS_ROUTE,
   sections: [
     {
@@ -54,7 +52,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
         },
         {
           type: 'p',
-          text: 'By creating an account, using the Service, or purchasing credits, you agree to these Terms. Our handling of personal information is described in the',
+          text: 'By creating an account or using the Service, you agree to these Terms. Our handling of personal information is described in the',
           link: { href: PRIVACY_ROUTE, label: 'Privacy Policy' },
         },
         {
@@ -72,10 +70,6 @@ export const TERMS_DOCUMENT: LegalDocument = {
         },
         {
           type: 'p',
-          text: 'To purchase credits, you must be at least 18 years old and have reached the age of majority in your jurisdiction.',
-        },
-        {
-          type: 'p',
           text: 'You may not use the Service if you are barred from doing so under applicable law, including export-control or sanctions rules.',
         },
       ],
@@ -85,7 +79,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: 'p',
-          text: `${SITE_NAME} is a browser-based data visualization canvas. You can create charts, maps, posters, presentations, and similar visual work, store projects in a workspace, export files, share links, and optionally use paid AI features.`,
+          text: `${SITE_NAME} is a browser-based data visualization canvas. You can create charts, maps, posters, presentations, and similar visual work, store projects in a workspace, export files, share links, and optionally use AI features.`,
         },
         {
           type: 'p',
@@ -93,7 +87,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
         },
         {
           type: 'p',
-          text: 'We may change, suspend, or discontinue any part of the Service, including features, models, credit prices, and availability. We will try to give reasonable notice of material changes that affect paid features.',
+          text: 'We may change, suspend, or discontinue any part of the Service, including features, models, usage limits, and availability.',
         },
       ],
     },
@@ -112,59 +106,25 @@ export const TERMS_DOCUMENT: LegalDocument = {
         },
         {
           type: 'p',
-          text: `To close your account, email ${SUPPORT}. We will delete or de-identify personal data associated with the account as described in the Privacy Policy, except where we must retain records (for example, billing, security, or legal compliance).`,
+          text: `To close your account, email ${SUPPORT}. We will delete or de-identify personal data associated with the account as described in the Privacy Policy, except where we must retain records (for example, security or legal compliance).`,
         },
       ],
     },
     {
-      heading: '5. Credit packs and payments',
+      heading: '5. AI usage credits',
       blocks: [
         {
           type: 'p',
-          text: 'Credit pack prices and the credit costs of individual features are listed under',
-          link: { href: PRICING_ROUTE, label: 'Pricing' },
-        },
-        {
-          type: 'p',
-          text: 'Each credit pack is a one-time purchase with no subscription, automatic renewal, or automatic top-up. By completing checkout, you authorize Waffo Pancake to charge your selected payment method the total shown at checkout, including any applicable taxes.',
-        },
-        {
-          type: 'p',
-          text: 'Credits are delivered digitally to your account after payment is confirmed. Purchased credits have no scheduled expiration while your account is active. Credits can only be used within the Service and cannot be transferred or exchanged for cash except where required by law.',
-        },
-        {
-          type: 'p',
-          text: 'Waffo Pancake is the merchant of record for credit purchases and handles payment-card data through its PCI DSS-compliant payment infrastructure. We do not receive or store full card numbers or security codes. For details, see our',
-          link: { href: PRIVACY_ROUTE, label: 'Privacy Policy' },
+          text: 'AI requests use credits allocated by the workspace administrator. The available balance and the credit requirements for AI actions are shown in the workspace.',
         },
       ],
     },
     {
-      id: REFUND_SECTION_ID,
-      heading: '6. Refunds and billing disputes',
+      heading: '6. Failed AI requests',
       blocks: [
-        { type: 'p', text: CREDIT_REFUND_SUMMARY },
-        {
-          type: 'ul',
-          items: [
-            'Promotional and welcome credits are non-refundable.',
-            'We refund confirmed duplicate charges in full.',
-            'If an AI request fails to complete because of an error on our side or a provider outage, we restore the credits charged for that request.',
-            'Credits used for completed requests are generally non-refundable. Mandatory consumer rights still apply.',
-          ],
-        },
         {
           type: 'p',
-          text: 'This policy preserves any mandatory refund or withdrawal rights, including statutory cooling-off rights in the European Economic Area and the United Kingdom where applicable.',
-        },
-        {
-          type: 'p',
-          text: 'To request a refund or report a billing error or suspected unauthorized charge, include your account email and the order or transaction ID from your receipt. Email',
-          link: { href: `mailto:${SUPPORT}`, label: SUPPORT },
-        },
-        {
-          type: 'p',
-          text: 'For billing disputes, please contact us first so we can investigate. You retain your right to file a chargeback or dispute a transaction with your payment provider.',
+          text: 'If an AI request fails to complete, the reserved credits are restored according to the request outcome.',
         },
       ],
     },
@@ -321,7 +281,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: 'p',
-          text: 'The Service depends on third parties, including hosting and authentication providers, object storage, payment processors, font and image CDNs, geocoding, and AI model providers. Their terms govern your use of their services. We are not responsible for third-party outages, policy changes, or content.',
+          text: 'The Service depends on third parties, including hosting and authentication providers, object storage, font and image CDNs, geocoding, and AI model providers. Their terms govern your use of their services. We are not responsible for third-party outages, policy changes, or content.',
         },
       ],
     },
@@ -343,7 +303,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
         },
         {
           type: 'p',
-          text: `OUR TOTAL LIABILITY FOR ALL CLAIMS RELATING TO THE SERVICE WILL NOT EXCEED THE GREATER OF (A) THE AMOUNTS YOU PAID TO ${SITE_NAME.toUpperCase()} FOR THE SERVICE IN THE TWELVE (12) MONTHS BEFORE THE CLAIM, OR (B) ONE HUNDRED U.S. DOLLARS (US $100). THE FOREGOING DOES NOT LIMIT LIABILITY THAT CANNOT BE LIMITED UNDER APPLICABLE LAW, INCLUDING CERTAIN LIABILITY FOR FRAUD OR PERSONAL INJURY.`,
+          text: `OUR TOTAL LIABILITY FOR ALL CLAIMS RELATING TO THE SERVICE WILL NOT EXCEED ONE HUNDRED U.S. DOLLARS (US $100). THE FOREGOING DOES NOT LIMIT LIABILITY THAT CANNOT BE LIMITED UNDER APPLICABLE LAW, INCLUDING CERTAIN LIABILITY FOR FRAUD OR PERSONAL INJURY.`,
         },
       ],
     },
@@ -365,7 +325,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
         },
         {
           type: 'p',
-          text: 'You may stop using the Service and request account closure at any time. We may suspend or terminate access for a material breach, suspected fraud or abuse, or where required by law. Access to credits ends when the account is closed. If we discontinue the Service or close your account for reasons unrelated to your breach, we will refund the prepaid value of unused purchased credits. Otherwise, Section 6 and applicable law govern refunds.',
+          text: 'You may stop using the Service and request account closure at any time. We may suspend or terminate access for a material breach, suspected fraud or abuse, or where required by law. Access to credits ends when the account is closed.',
         },
       ],
     },
@@ -396,7 +356,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: 'p',
-          text: `The Service is operated by ${SITE_LEGAL_ENTITY} (${SITE_LEGAL_NAME_ZH}), registered at ${SITE_LEGAL_ADDRESS_EN}. For questions about these Terms, billing, refunds, account security, or copyright, email`,
+          text: `The Service is operated by ${SITE_LEGAL_ENTITY} (${SITE_LEGAL_NAME_ZH}), registered at ${SITE_LEGAL_ADDRESS_EN}. For questions about these Terms, account security, or copyright, email`,
           link: { href: `mailto:${SUPPORT}`, label: SUPPORT },
         },
       ],
@@ -407,7 +367,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
 export const PRIVACY_DOCUMENT: LegalDocument = {
   id: 'privacy',
   title: 'Privacy Policy',
-  description: `Privacy Policy for ${SITE_NAME}: what data we collect, how we use it, payments, AI providers, and your rights.`,
+  description: `Privacy Policy for ${SITE_NAME}: what data we collect, how we use it, AI providers, and your rights.`,
   route: PRIVACY_ROUTE,
   sections: [
     {
@@ -442,11 +402,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
         },
         {
           type: 'p',
-          text: 'AI inputs and logs. When you use AI features, we process prompts, reference images, datasets you attach, model parameters you choose, and operational logs (request type, status, credits spent, timestamps) needed to run, bill, debug, and prevent abuse.',
-        },
-        {
-          type: 'p',
-          text: 'Payments. When you buy credits, Waffo Pancake collects the billing and payment details you provide at checkout. We keep the account and order reference, credit pack, amount, currency, payment and refund status, and transaction identifiers needed to fulfill and support your purchase.',
+          text: 'AI inputs and logs. When you use AI features, we process prompts, reference images, datasets you attach, model parameters you choose, and operational logs (request type, status, credits spent, timestamps) needed to run the service, track usage, debug, and prevent abuse.',
         },
         {
           type: 'p',
@@ -482,11 +438,11 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
           type: 'ul',
           items: [
             'Provide, maintain, and secure the Service, including authentication, storage, rendering, export, and sharing.',
-            'Process credit usage, payments, invoices, refunds, and fraud prevention.',
+            'Track credit usage and prevent abuse.',
             'Run AI features you request and restore credits when a request fails.',
             'Respond to support, feedback, and legal requests.',
             'Monitor reliability, abuse, and rate limits.',
-            'Communicate service-related notices (security, billing, material changes to Terms or this Policy).',
+            'Communicate service-related notices (security and material changes to Terms or this Policy).',
             'Comply with law and enforce our Terms.',
           ],
         },
@@ -530,7 +486,6 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
             'Vercel and Supabase for hosting, authentication infrastructure, database services, and file storage.',
             'Identity providers you choose (Google, Apple) for sign-in.',
             'AI model and gateway providers when you use AI features.',
-            'Waffo Pancake and its authorized payment partners for checkout, tax, fraud prevention, and refunds. They handle payment-card data through PCI DSS-compliant infrastructure. Full card numbers and security codes are not stored on our servers.',
             'Font, icon, map, and stock-image services when the product loads those assets in your browser.',
             'Professional advisors and authorities when required by law or to protect rights, safety, and security.',
             'A successor in the event of a merger, acquisition, or sale of assets, subject to this Policy.',
@@ -560,7 +515,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: 'p',
-          text: 'We keep account and workspace data while your account remains active. We retain diagnostic and AI usage records for as long as needed to operate the Service, investigate incidents, or prevent abuse. We retain billing and refund records for the applicable tax, accounting, and dispute periods.',
+          text: 'We keep account and workspace data while your account remains active. We retain diagnostic and AI usage records for as long as needed to operate the Service, investigate incidents, or prevent abuse.',
         },
         {
           type: 'p',
@@ -599,7 +554,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: 'p',
-          text: `The Service is intended for people aged 13 or older. If you believe a child under 13 has provided personal information, email ${SUPPORT} so we can investigate and delete it as appropriate. Users below the age of majority need a parent or legal guardian's consent to use the Service. Only adults eligible under our Terms may purchase credits.`,
+          text: `The Service is intended for people aged 13 or older. If you believe a child under 13 has provided personal information, email ${SUPPORT} so we can investigate and delete it as appropriate. Users below the age of majority need a parent or legal guardian's consent to use the Service.`,
         },
       ],
     },
@@ -608,11 +563,11 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: 'p',
-          text: 'We use your contact details to send account, billing, security, and policy notices. If we introduce optional marketing email, we will include an unsubscribe link and obtain consent where required.',
+          text: 'We use your contact details to send account, security, and policy notices. If we introduce optional marketing email, we will include an unsubscribe link and obtain consent where required.',
         },
         {
           type: 'p',
-          text: 'Third-party sites and services, including the hosted checkout and sign-in providers, explain their own data practices in their privacy policies.',
+          text: 'Third-party sites and services, including sign-in providers, explain their own data practices in their privacy policies.',
         },
       ],
     },

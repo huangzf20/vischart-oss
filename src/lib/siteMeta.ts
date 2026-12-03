@@ -7,7 +7,7 @@ export const SITE_TAGLINE = 'Turn Data into Stories';
 export const SITE_TITLE = 'Free Data Visualization Canvas | Charts & Maps — vischart';
 /** ~150–160 chars, keyword-led, compelling CTA facts */
 export const SITE_DESCRIPTION =
-  'Create charts, maps, posters, presentations, and so on in a free browser canvas. Editable visual stories—50+ chart types; AI generation is paid.';
+  'Create charts, maps, posters, presentations, and so on in a free browser canvas with editable layers, over 50 chart types, and optional AI-assisted composition.';
 export const SITE_OG_IMAGE = `${SITE_URL}/og.jpg`;
 /** Square brand mark (matches topbar logo) for favicon / schema logo. */
 export const SITE_LOGO = `${SITE_URL}/favicon.svg`;
@@ -58,7 +58,7 @@ export const SITE_FAQS: SiteFaq[] = [
   {
     question: 'Is vischart free?',
     answer:
-      'Yes. 100% of the canvas workspace is free, including charts, maps, templates, images, and fonts. AI poster generation is a paid add-on, so you can design freely and only pay when you use AI.',
+      'Yes. The canvas workspace is free, including charts, maps, templates, images, and fonts. AI generation uses credits allocated by the workspace administrator.',
   },
   {
     question: 'How is vischart different from Canva or a generic design tool?',
@@ -173,7 +173,7 @@ export function buildSoftwareApplicationJsonLd() {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-      description: 'Free canvas workspace. AI generation is paid.',
+      description: 'Free canvas workspace.',
     },
     publisher: { '@id': `${SITE_URL}/#organization` },
   };

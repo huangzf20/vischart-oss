@@ -17,14 +17,11 @@ function documentText(legalDoc: LegalDocument) {
 }
 
 describe('legal documents', () => {
-  it('covers billing, refunds, and a contact email for payment-platform review', () => {
+  it('covers AI usage credits and support without purchase terms', () => {
     const terms = documentText(TERMS_DOCUMENT).toLowerCase();
     expect(TERMS_DOCUMENT.title).toBe('Terms of Service');
-    expect(terms).toContain('refund');
     expect(terms).toContain('credits');
-    expect(terms).toContain('subscription');
-    expect(terms).toContain('payment');
-    expect(terms).toContain('chargeback');
+    expect(terms).not.toMatch(/credit packs|checkout|purchase|chargeback/);
     expect(terms).toContain(SITE_SUPPORT_EMAIL.toLowerCase());
     expect(terms).toContain(SITE_LEGAL_NAME_EN.toLowerCase());
     expect(terms).toContain("people's republic of china");
@@ -38,7 +35,7 @@ describe('legal documents', () => {
     const privacy = documentText(PRIVACY_DOCUMENT).toLowerCase();
     expect(PRIVACY_DOCUMENT.title).toBe('Privacy Policy');
     expect(privacy).toContain('cookie');
-    expect(privacy).toContain('payment');
+    expect(privacy).not.toMatch(/checkout|billing|payment/);
     expect(privacy).toContain('ai');
     expect(privacy).toContain('california');
     expect(privacy).toContain('gdpr');
@@ -49,10 +46,10 @@ describe('legal documents', () => {
     expect(privacy).not.toContain('trial');
   });
 
-  it('prerenders the refund section and links to the privacy policy from the terms', () => {
+  it('prerenders the terms with a link to the privacy policy', () => {
     const html = renderLegalMarkup('terms');
 
-    expect(html).toContain('id="refunds"');
+    expect(html).not.toContain('id="refunds"');
     expect(html).toContain('href="/privacy">Privacy Policy</a>.</p>');
   });
 });

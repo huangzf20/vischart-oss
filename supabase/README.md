@@ -27,4 +27,14 @@
 
 浏览器端只会拿到 URL 和 publishable/anon key。切勿将 `SUPABASE_SERVICE_ROLE_KEY`、`SUPABASE_SECRET_KEY`、数据库 URL 或 `SUPABASE_JWT_SECRET` 暴露在 Vite 的 `VITE_*` 变量中。
 
+## AI usage credits
+
+Apply the repository's migrations in order to the self-hosted database. New accounts receive the balance configured by the default on `public.profiles.credits`. To grant credits to an existing account, run the following in the Supabase SQL editor with the user's UUID.
+
+```sql
+select public.adjust_user_credits('<user-uuid>'::uuid, 500);
+```
+
+The open-source app uses credits to track AI usage. Its payment retirement migration disables the former payment settlement function and preserves historical records.
+
 `auth.users` 与 `auth.identities` 仍由 Supabase 管理。迁移会将应用数据放在 `profiles`，一对一的 UI 选项放在 `user_preferences`；认证触发器会创建并刷新这两条记录。Apple 仅在用户首次授权时提供姓名和私密中继邮箱，请保留该次登录返回的值。

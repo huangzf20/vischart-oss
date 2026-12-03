@@ -68,12 +68,11 @@ export function applyCreditsHeader(response: Response): void {
   }
 }
 
-export async function refreshCredits({ fresh = false }: { fresh?: boolean } = {}): Promise<number | null> {
+export async function refreshCredits(): Promise<number | null> {
   const generation = accountGeneration;
   if (inflight) {
     const balance = await inflight;
-    if (generation !== accountGeneration) return null;
-    return fresh ? refreshCredits() : balance;
+    return generation === accountGeneration ? balance : null;
   }
 
   inflight = (async () => {

@@ -181,7 +181,7 @@ describe('withCredits', () => {
     expect(state.logs).toHaveLength(0);
   });
 
-  it('reports the shortfall so the UI can prompt a top-up', async () => {
+  it('reports the credit shortfall', async () => {
     state.balance = 12;
 
     const error = await withCredits({

@@ -1,8 +1,7 @@
 import type { User } from '@supabase/supabase-js';
-import { FileText, History, LogOut, MessageSquare, Pencil, ReceiptText, Shield, UserRound } from 'lucide-react';
+import { FileText, History, LogOut, MessageSquare, Pencil, Shield, UserRound } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { CreditHistoryModal } from '../credits/CreditHistoryModal';
-import { TopupHistoryModal } from '../credits/TopupHistoryModal';
 import { FeedbackModal } from '../feedback/FeedbackModal';
 import { PRIVACY_ROUTE, TERMS_ROUTE } from '../../lib/appRoutes';
 import {
@@ -18,7 +17,6 @@ type AccountMenuProps = { user: User };
 export function AccountMenu({ user }: AccountMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
-  const [isTopupHistoryOpen, setIsTopupHistoryOpen] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [profileDisplayName, setProfileDisplayName] = useState<string | null>(null);
   const [isEditingName, setIsEditingName] = useState(false);
@@ -179,17 +177,12 @@ export function AccountMenu({ user }: AccountMenuProps) {
         <span>{user.email}</span>
       </div>
       <button onClick={() => { setIsHistoryOpen(true); setIsOpen(false); }} role="menuitem" type="button"><History size={16} />Credit history</button>
-      <button onClick={() => { setIsTopupHistoryOpen(true); setIsOpen(false); }} role="menuitem" type="button"><ReceiptText size={16} />Top-up history</button>
       <button onClick={() => { setIsFeedbackOpen(true); setIsOpen(false); }} role="menuitem" type="button"><MessageSquare size={16} />Send feedback</button>
       <a href={TERMS_ROUTE} onClick={() => setIsOpen(false)} rel="noopener noreferrer" role="menuitem" target="_blank"><FileText aria-hidden="true" size={16} />Terms of Service</a>
       <a href={PRIVACY_ROUTE} onClick={() => setIsOpen(false)} rel="noopener noreferrer" role="menuitem" target="_blank"><Shield aria-hidden="true" size={16} />Privacy Policy</a>
       <button onClick={() => { void supabase?.auth.signOut(); setIsOpen(false); }} role="menuitem" type="button"><LogOut size={16} />Sign out</button>
     </div> : null}
     {isHistoryOpen ? <CreditHistoryModal onClose={() => setIsHistoryOpen(false)} /> : null}
-    {isTopupHistoryOpen ? <TopupHistoryModal key={user.id} onClose={() => {
-      setIsTopupHistoryOpen(false);
-      rootRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
-    }} /> : null}
     {isFeedbackOpen ? (
       <FeedbackModal
         defaultEmail={user.email ?? ''}

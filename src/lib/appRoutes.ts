@@ -8,11 +8,6 @@ export const SHARE_ROUTE_PREFIX = '/s/';
 export const CREATE_ROUTE = '/compose';
 export const TERMS_ROUTE = '/terms';
 export const PRIVACY_ROUTE = '/privacy';
-export const PRICING_ROUTE = '/pricing';
-export const PRICING_SECTION_ID = 'pricing';
-export const PRICING_LINK = `${HOME_ROUTE}#${PRICING_SECTION_ID}`;
-export const REFUND_SECTION_ID = 'refunds';
-export const REFUND_POLICY_ROUTE = `${TERMS_ROUTE}#${REFUND_SECTION_ID}`;
 export const CONTENT_REPORT_SECTION_ID = 'report-ai-content';
 export const CONTENT_REPORT_ROUTE = `${TERMS_ROUTE}#${CONTENT_REPORT_SECTION_ID}`;
 
@@ -82,13 +77,9 @@ export function isLegalRoute(pathname: string) {
   return isTermsRoute(pathname) || isPrivacyRoute(pathname);
 }
 
-export function isPricingRoute(pathname: string) {
-  return pathname === PRICING_ROUTE || pathname === `${PRICING_ROUTE}/`;
-}
-
 /** Keep the markup on public pages with their own prerendered HTML. */
 export function shouldDiscardPrerenderedHome(pathname: string) {
-  return pathname !== HOME_ROUTE && !isLegalRoute(pathname) && !isPricingRoute(pathname);
+  return pathname !== HOME_ROUTE && !isLegalRoute(pathname);
 }
 
 export function isCreateRoute(pathname: string) {

@@ -5,10 +5,11 @@ const homePageUrl = new URL('./HomePage.tsx', import.meta.url);
 const homePageSource = existsSync(homePageUrl) ? readFileSync(homePageUrl, 'utf8') : '';
 
 describe('HomePage messaging', () => {
-  it('makes the free canvas the primary action and discloses paid AI', () => {
+  it('makes the free canvas the primary action without a pricing entry point', () => {
     expect(homePageSource).toContain('Turn Data');
     expect(homePageSource).toContain('Open the free canvas');
-    expect(homePageSource).toContain('AI features are paid');
+    expect(homePageSource).not.toContain('PRICING_ROUTE');
+    expect(homePageSource).not.toContain('AI features are paid');
   });
 
   it('features AI posters, maps, charts, templates, images, and fonts', () => {

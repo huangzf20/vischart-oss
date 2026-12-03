@@ -13,7 +13,6 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   background: color-mix(in srgb, var(--blue) 8%, var(--surface));
-  cursor: pointer;
 }
 
 .compact {
@@ -27,6 +26,3 @@
   color: #b3261e;
   background: #fdf2f2;
 }
-
-.badge:hover { border-color: var(--blue); }
-.badge:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }

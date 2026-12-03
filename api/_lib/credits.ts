@@ -124,7 +124,7 @@ export class InsufficientCreditsError extends Error {
     super(
       `Not enough credits. This action needs ${required} credit${
         required === 1 ? '' : 's'
-      }, and you have ${balance}. Top up your credits to continue.`,
+      }, and you have ${balance}. Contact your workspace administrator for more credits.`,
     );
     this.name = 'InsufficientCreditsError';
     this.required = required;

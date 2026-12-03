@@ -4,6 +4,14 @@
 
 A browser-based editor for building charts, geographic visualizations, data posters, and slide decks. Charts, text, shapes, and images are separate layers in a multi-page canvas document.
 
+## Screenshots
+
+![Canvas editor showing a sample quarterly report with bar and donut charts](docs/screenshots/canvas-editor.png)
+
+| Chart data editor | Geographic visualization |
+| --- | --- |
+| ![Spreadsheet-style chart data editor with a grouped bar chart preview](docs/screenshots/chart-data.png) | ![World map shaded by active projects across sample markets](docs/screenshots/geographic-map.png) |
+
 ## Features
 
 - **Charts and data editing.** Build bar, line, scatter, heatmap, treemap, and other charts. Enter data in the chart table or paste cells from a spreadsheet, then customize series, axes, labels, and colors.
@@ -36,8 +44,10 @@ Open the local URL printed by Vite. To enable sign-in, saved projects, or AI fea
 - `npm test` runs the Vitest suite.
 - `npm run build` type-checks and builds the app, then prerenders the public pages.
 
-## License and hosted usage
+## AI usage on self-hosted instances
+
+AI features use the provider credentials configured by the operator. The app tracks each account's AI usage in credits. Administrators can allocate more credits in [Supabase](supabase/README.md#ai-usage-credits).
+
+## License
 
 The source code is licensed under the [GNU General Public License v3.0 only](LICENSE) (`GPL-3.0-only`). See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled assets and map data.
-
-The hosted canvas is free to use. Hosted AI features use [credits](https://vischart.com/pricing).

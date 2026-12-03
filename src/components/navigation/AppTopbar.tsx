@@ -1,7 +1,7 @@
 import type { User } from '@supabase/supabase-js';
 import { UserRound } from 'lucide-react';
 import { AccountMenu } from '../auth/AccountMenu';
-import { CreditPricingButton } from '../credits/CreditPricingButton';
+import { CreditsBadge } from '../credits/CreditsBadge';
 import styles from './AppTopbar.module.css';
 
 type TopbarItem = 'charts' | 'compose' | 'projects';
@@ -83,9 +83,9 @@ export function AppTopbar({
       </nav>
 
       <div className={styles.account}>
-        <CreditPricingButton key={user?.id ?? 'signed-out'} compact onSignIn={onSignIn} signedIn={Boolean(user)} />
         {user ? (
           <>
+            <CreditsBadge compact />
             <AccountMenu key={user.id} user={user} />
           </>
         ) : (
