@@ -1,26 +1,43 @@
 # VisChart
 
-**[免费在线使用 VisChart](https://vischart.com/)** · 打开浏览器即可开始，无需安装。
+**[Open the free canvas online](https://vischart.com/)**
 
-VisChart 是一个数据可视化画布。你可以在同一画布上制作图表、地图、数据海报和演示文稿，调整版式后导出 PNG 或 PowerPoint。
+A browser-based editor for building charts, geographic visualizations, data posters, and slide decks. Charts, text, shapes, and images are separate layers in a multi-page canvas document.
 
-## 免费使用
+## Features
 
-官方在线版的画布免费使用。AI 海报生成、图片处理和图表辅助等托管功能按积分计费，可按需购买积分包。[查看 AI 积分说明](https://vischart.com/pricing)
+- **Charts and data editing.** Build bar, line, scatter, heatmap, treemap, and other charts. Enter data in the chart table or paste cells from a spreadsheet, then customize series, axes, labels, and colors.
+- **Geographic visualization.** Create world and regional maps with region fills, markers, pie overlays, or connecting lines. Map charts load GeoJSON boundaries on demand.
+- **Canvas editing.** Arrange layers across multiple pages, align and resize elements, and reuse templates, fonts, and brand colors.
+- **Export and sharing.** Download PNG or JPEG images and PowerPoint decks, or share a saved project with a view-only link.
+- **AI-assisted composition.** Use a brief and data files such as CSV, TSV, XLSX, or JSON to generate editable layouts. AI tools also assist with chart setup, text rewriting, and image generation and editing.
 
-源码可免费获取，并可按 GPL 的条款使用、修改和再分发。
+## Architecture
 
-## 本地开发
+| Component | Implementation |
+| --- | --- |
+| Editor | React, TypeScript, and Vite. The [canvas document model](src/lib/canvasModel.ts) stores each page and its layers. |
+| Charts and maps | Apache ECharts renders [chart options](src/lib/chartOptions.ts). The [map loader](src/lib/geoMaps.ts) registers GeoJSON from [`public/maps`](public/maps) as needed. |
+| Export | The [export pipeline](src/lib/canvasExport.ts) renders images with the browser Canvas API and builds `.pptx` files with PptxGenJS. Charts are embedded as images in PowerPoint. |
+| API and persistence | [Nitro API routes](server/api) handle server-side operations. Supabase provides authentication, PostgreSQL storage for projects and jobs, and object storage for assets. |
+| AI generation | The Vercel AI SDK calls models through AI Gateway. The [background workflow](src/workflows/generation.ts) plans the document, generates pages in parallel, and saves the assembled canvas. |
 
-安装 [Node.js](https://nodejs.org/) 22.12 或更高版本，然后在仓库根目录运行：
+## Local development
+
+From the repository root, run the following with Node.js 22.12 or newer.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-打开 Vite 输出的本地地址。需要登录、项目保存、云端素材或 AI 功能时，将 [env.example](env.example) 复制为 `.env.local`，填入自己的服务配置后重启开发服务器。Supabase 迁移和登录设置见 [Supabase 配置](supabase/README.md)。
+Open the local URL printed by Vite. To enable sign-in, saved projects, or AI features, copy [env.example](env.example) to `.env.local`, supply credentials for your own services, and restart the dev server. Follow the [Supabase setup guide](supabase/README.md) for migrations and authentication.
 
-## 许可证
+- `npm test` runs the Vitest suite.
+- `npm run build` type-checks and builds the app, then prerenders the public pages.
 
-VisChart 源码采用 [GNU General Public License v3.0 only](LICENSE)（`GPL-3.0-only`）。第三方素材和数据适用各自的条款，详见[第三方素材与数据来源](THIRD_PARTY_NOTICES.md)。
+## License and hosted usage
+
+The source code is licensed under the [GNU General Public License v3.0 only](LICENSE) (`GPL-3.0-only`). See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled assets and map data.
+
+The hosted canvas is free to use. Hosted AI features use [credits](https://vischart.com/pricing).
